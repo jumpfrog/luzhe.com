@@ -1,0 +1,1245 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { marked } from "marked";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
+const SITE_URL = (process.env.SITE_URL || "https://jumpfrog.github.io/luzhe.com").replace(/\/+$/, "");
+const BASE_PATH = (process.env.BASE_PATH ?? "/luzhe.com").replace(/\/+$/, "");
+const VERIFIED = "December 29, 2026";
+
+marked.setOptions({ gfm: true, breaks: false });
+
+const HOME_PALETTE = {
+  sky: ["#111c1d", "#55614e"],
+  sun: "#d8a85d",
+  mountains: ["#344238", "#243129", "#17211b"],
+  foreground: "#0b110d",
+};
+
+const ROUTES = [
+  {
+    num: 1,
+    id: "zhangjiajie",
+    url: "/hiking-in-china/zhangjiajie/national-forest-park/",
+    h1: "Zhangjiajie National Forest Park Hiking Guide",
+    cardTitle: "Zhangjiajie National Forest Park",
+    title: "Zhangjiajie National Forest Park Hiking Route: 2-Day Guide",
+    meta: "Plan a 2-day Zhangjiajie National Forest Park hike: route options, tickets, passport booking, gates, transport, best season and safety.",
+    region: "Hunan",
+    macro: "Central",
+    area: "Zhangjiajie",
+    days: "1–2 days",
+    distance: "8–20 km",
+    difficulty: "2/5",
+    best: "Apr–Jun · Sep–Nov",
+    tagline: 'Sandstone pillars, forest trails and the "Avatar mountains" — without wasting a day on shuttles.',
+    badge: "Official sources checked",
+    alert: false,
+    alertText: "",
+    palette: {
+      sky: ["#102321", "#5c6b54"],
+      sun: "#dfb267",
+      mountains: ["#3c4e40", "#27392e", "#16241c"],
+      foreground: "#0a110d",
+    },
+  },
+  {
+    num: 2,
+    id: "jinshanling-simatai",
+    url: "/hiking-in-china/great-wall/jinshanling-simatai/",
+    h1: "Jinshanling to Simatai Great Wall Hike",
+    cardTitle: "Jinshanling–Simatai Great Wall",
+    title: "Jinshanling to Simatai Great Wall Hike: Complete Guide",
+    meta: "How to hike Jinshanling to Simatai: tickets, booking, transport from Beijing, route options, best season and legal access rules.",
+    region: "Beijing / Hebei",
+    macro: "North",
+    area: "Great Wall",
+    days: "1 day",
+    distance: "8–12 km core",
+    difficulty: "2–3/5",
+    best: "Apr–May · Sep–Oct",
+    tagline: "The most cinematic legal Great Wall day hike from Beijing — steep watchtowers, open ridges and no tour-bus crowds.",
+    badge: "Official sections only",
+    alert: false,
+    alertText: "",
+    palette: {
+      sky: ["#1a1f27", "#7b725f"],
+      sun: "#e1b36c",
+      mountains: ["#4f514b", "#363a36", "#222622"],
+      foreground: "#10120f",
+    },
+  },
+  {
+    num: 3,
+    id: "huangshan",
+    url: "/hiking-in-china/huangshan/hiking-route/",
+    h1: "Huangshan (Yellow Mountain) Hiking Guide",
+    cardTitle: "Huangshan (Yellow Mountain)",
+    title: "Huangshan Hiking Guide: Routes, Sunrise & 2-Day Plan",
+    meta: "Plan a Huangshan (Yellow Mountain) hike with route options, sunrise timing, ticket rules, cable cars, best season and safety advice.",
+    region: "Anhui",
+    macro: "East",
+    area: "Huangshan",
+    days: "1–2 days",
+    distance: "10–20 km",
+    difficulty: "3/5",
+    best: "Apr–May · Sep–Nov",
+    tagline: "Granite spires, stone stairways and a sunrise above the cloud sea — if you plan the gates and cableways correctly.",
+    badge: "Tiandu Peak · separate booking",
+    alert: false,
+    alertText: "",
+    palette: {
+      sky: ["#152226", "#6d7c78"],
+      sun: "#e6c18b",
+      mountains: ["#465650", "#2e3f3b", "#182825"],
+      foreground: "#0c1513",
+    },
+  },
+  {
+    num: 4,
+    id: "tiger-leaping-gorge",
+    url: "/hiking-in-china/yunnan/tiger-leaping-gorge/",
+    h1: "Tiger Leaping Gorge High Trail: 2-Day Trek Itinerary",
+    cardTitle: "Tiger Leaping Gorge High Trail",
+    title: "Tiger Leaping Gorge Trek Itinerary: 2-Day High Trail Guide",
+    meta: "A practical 2-day Tiger Leaping Gorge High Trail itinerary with stages, guesthouses, tickets, transport, best season and safety advice.",
+    region: "Yunnan",
+    macro: "Southwest",
+    area: "Tiger Leaping Gorge",
+    days: "2–3 days",
+    distance: "20–24 km",
+    difficulty: "3/5",
+    best: "Oct–May",
+    tagline: "China's most accessible world-class gorge trek: two days, guesthouses and no guide required.",
+    badge: "No guide required",
+    alert: false,
+    alertText: "",
+    palette: {
+      sky: ["#1e2320", "#8b7f67"],
+      sun: "#dfaf60",
+      mountains: ["#5a5849", "#403f34", "#282820"],
+      foreground: "#12130f",
+    },
+  },
+  {
+    num: 5,
+    id: "tianmen-mountain",
+    url: "/hiking-in-china/zhangjiajie/tianmen-mountain/",
+    h1: "Tianmen Mountain Hiking & Cable Car Guide",
+    cardTitle: "Tianmen Mountain",
+    title: "Tianmen Mountain Hiking Route & Cable Car Guide (2026)",
+    meta: "Plan Tianmen Mountain with current A/B/C route updates, ticket and cable car rules, walking routes, best season and weather closures.",
+    region: "Hunan",
+    macro: "Central",
+    area: "Zhangjiajie",
+    days: "4–6 hours",
+    distance: "5–10 km",
+    difficulty: "2/5",
+    best: "Apr–Oct",
+    tagline: "Cliff walkways, glass skywalks and the Tianmen Cave stairway — plus the route change every visitor must check first.",
+    badge: "Route C only · check official status",
+    alert: true,
+    alertText:
+      "Current access update: Tianmen Mountain is operating Route C only while the main cableway is upgraded. Routes A and B remain suspended, and the reopening date has not been announced. Confirm the current route and ticket type on the official ticketing page before travelling.",
+    palette: {
+      sky: ["#151b24", "#6f777d"],
+      sun: "#e2b36c",
+      mountains: ["#4a5258", "#30383e", "#1a2025"],
+      foreground: "#0c1014",
+    },
+  },
+  {
+    num: 6,
+    id: "mount-tai",
+    url: "/hiking-in-china/shandong/mount-tai/",
+    h1: "Mount Tai (Taishan) Sunrise Hike Guide",
+    cardTitle: "Mount Tai (Taishan)",
+    title: "Mount Tai Sunrise Hike: Routes, Tickets & Night Climb Guide",
+    meta: "How to hike Mount Tai (Taishan) for sunrise: routes, ticket booking, cable car options, timing, best season and passport rules.",
+    region: "Shandong",
+    macro: "East",
+    area: "Tai'an",
+    days: "1 day / overnight",
+    distance: "8–12 km",
+    difficulty: "2–3/5",
+    best: "Apr–May · Sep–Oct",
+    tagline: "A sacred mountain, thousands of stone steps and a sunrise worth losing sleep for.",
+    badge: "24-hour hiking route",
+    alert: false,
+    alertText: "",
+    palette: {
+      sky: ["#1a1d28", "#8b7b72"],
+      sun: "#e8b362",
+      mountains: ["#5a5559", "#3e3b40", "#252429"],
+      foreground: "#111114",
+    },
+  },
+  {
+    num: 7,
+    id: "mount-hua",
+    url: "/hiking-in-china/shaanxi/mount-hua/",
+    h1: "Mount Hua (Huashan) Hiking Guide",
+    cardTitle: "Mount Hua (Huashan)",
+    title: "Mount Hua Hiking Guide: Routes, Tickets & Plank Walk",
+    meta: "Plan a Mount Hua (Huashan) hike: foot routes, cable cars, ticket booking, night climb, plank walk rules, best season and safety.",
+    region: "Shaanxi",
+    macro: "Northwest",
+    area: "Huayin",
+    days: "1 day / overnight",
+    distance: "8–12 km",
+    difficulty: "3–4/5",
+    best: "Apr–May · Sep–Oct",
+    tagline: "Steep granite, chain-lined stairways and China's most famous cliffside plank walk.",
+    badge: "Plank walk · weather dependent",
+    alert: false,
+    alertText: "",
+    palette: {
+      sky: ["#1e1c1b", "#877465"],
+      sun: "#dca258",
+      mountains: ["#62544c", "#443a35", "#29221f"],
+      foreground: "#13100e",
+    },
+  },
+  {
+    num: 8,
+    id: "yading",
+    url: "/hiking-in-china/sichuan/yading/",
+    h1: "Yading Nature Reserve Hiking Guide",
+    cardTitle: "Yading Nature Reserve",
+    title: "Yading Hiking Guide: Milk Lake, Five Color Lake & Tickets",
+    meta: "Plan a Yading Nature Reserve hike to Milk Lake and Five Color Lake: routes, tickets, altitude, winter closures, transport and best season.",
+    region: "Sichuan",
+    macro: "Southwest",
+    area: "Daocheng",
+    days: "2 days",
+    distance: "10–18 km",
+    difficulty: "3–4/5",
+    best: "Sep–Oct · Apr–May",
+    tagline: "Three sacred snow peaks and two turquoise lakes at 4,700 metres — where altitude, not distance, sets the pace.",
+    badge: "Long route closed in winter",
+    alert: true,
+    alertText:
+      "Winter notice: the Milk Lake–Five Color Lake long route closes for snow and ice safety. Reopening depends on weather and trail conditions; check the scenic area notice before travelling.",
+    palette: {
+      sky: ["#10203a", "#6f8fa8"],
+      sun: "#efc879",
+      mountains: ["#47627a", "#2c455e", "#162b40"],
+      foreground: "#0a1622",
+    },
+  },
+  {
+    num: 9,
+    id: "mount-emei",
+    url: "/hiking-in-china/sichuan/mount-emei/",
+    h1: "Mount Emei (Emeishan) Hiking Guide",
+    cardTitle: "Mount Emei (Emeishan)",
+    title: "Mount Emei Hiking Guide: Routes, Tickets & Golden Summit",
+    meta: "Plan a Mount Emei hike with route options, cable car logistics, tickets, best season, monkey safety and Golden Summit tips.",
+    region: "Sichuan",
+    macro: "Southwest",
+    area: "Emeishan",
+    days: "1–2 days",
+    distance: "15–30 km",
+    difficulty: "3/5",
+    best: "Apr–Jun · Sep–Oct",
+    tagline: "Temple trails, cloud forest, mischievous monkeys and the Golden Summit above Sichuan.",
+    badge: "2-day ticket validity",
+    alert: false,
+    alertText: "",
+    palette: {
+      sky: ["#14231f", "#6e8874"],
+      sun: "#e7c078",
+      mountains: ["#46604e", "#2f493b", "#1a3025"],
+      foreground: "#0b1811",
+    },
+  },
+  {
+    num: 10,
+    id: "wugong-mountain",
+    url: "/hiking-in-china/jiangxi/wugong-mountain/",
+    h1: "Wugong Mountain Trail: 2-Day Hiking & Camping Guide",
+    cardTitle: "Wugong Mountain",
+    title: "Wugong Mountain Trail Guide: 2-Day Hike & Camping Plan",
+    meta: "Plan a 2-day Wugong Mountain hike: route, designated camping, tickets, cable cars, best season, crowds and weather safety.",
+    region: "Jiangxi",
+    macro: "Central",
+    area: "Pingxiang",
+    days: "2 days",
+    distance: "15–25 km",
+    difficulty: "3/5",
+    best: "May–Jun · Sep–Oct",
+    tagline: "A rolling grass ridge, designated ridge camping and sunrise above the clouds.",
+    badge: "Designated camping only",
+    alert: false,
+    alertText: "",
+    palette: {
+      sky: ["#132119", "#7a8f63"],
+      sun: "#e8c16a",
+      mountains: ["#57704d", "#3b553a", "#223824"],
+      foreground: "#0d180e",
+    },
+  },
+  {
+    num: 11,
+    id: "yubeng",
+    url: "/hiking-in-china/yunnan/yubeng/",
+    h1: "Yubeng Trek Itinerary: Hiking the Meili Snow Mountain Inner Kora",
+    cardTitle: "Yubeng & Meili Inner Kora",
+    title: "Yubeng Trek Itinerary: 5-Day Meili Snow Mountain Guide",
+    meta: "A detailed Yubeng trek itinerary with stages, transport, tickets, guesthouses, altitude, best season and weather closures.",
+    region: "Yunnan",
+    macro: "Southwest",
+    area: "Deqin",
+    days: "4–5 days",
+    distance: "40–55 km",
+    difficulty: "4/5",
+    best: "Oct–Nov · Apr–May",
+    tagline: "Tibetan villages, prayer flags and ice-blue lakes beneath Meili Snow Mountain.",
+    badge: "Weather-dependent access",
+    alert: true,
+    alertText:
+      "Weather notice: heavy snow, ice, or road freezing can suspend ticket sales and close trails in Yubeng. Check Deqin County notices before travelling and keep a spare day in your itinerary.",
+    palette: {
+      sky: ["#111c2b", "#70839b"],
+      sun: "#e9b971",
+      mountains: ["#526175", "#364659", "#1c2a3c"],
+      foreground: "#0b121c",
+    },
+  },
+  {
+    num: 12,
+    id: "changbai-mountain",
+    url: "/hiking-in-china/jilin/changbai-mountain/",
+    h1: "Changbai Mountain Hiking Guide: North vs West Slope",
+    cardTitle: "Changbai Mountain",
+    title: "Changbai Mountain Hiking Guide: North vs West Slope",
+    meta: "Plan a Changbai Mountain hike to Heaven Lake: North and West Slope routes, tickets, reservations, best season, weather closures and transport.",
+    region: "Jilin",
+    macro: "Northeast",
+    area: "Changbai",
+    days: "1–2 days",
+    distance: "6–15 km",
+    difficulty: "2/5",
+    best: "Jun–Sep",
+    tagline: "A volcanic crater lake, alpine gardens and weather that can change the whole plan in an hour.",
+    badge: "Heaven Lake · weather dependent",
+    alert: false,
+    alertText: "",
+    palette: {
+      sky: ["#16202b", "#8a99aa"],
+      sun: "#edc686",
+      mountains: ["#5c6c7b", "#3d4e5e", "#223343"],
+      foreground: "#0d1721",
+    },
+  },
+];
+
+const MACRO_ORDER = ["North", "Northeast", "East", "Central", "Southwest", "Northwest"];
+
+function withBase(value = "/") {
+  const clean = value.startsWith("/") ? value : `/${value}`;
+  if (!BASE_PATH) return clean;
+  return clean === "/" ? `${BASE_PATH}/` : `${BASE_PATH}${clean}`;
+}
+
+function absoluteUrl(value = "/") {
+  return `${SITE_URL}${value.startsWith("/") ? value : `/${value}`}`;
+}
+
+function escapeHtml(value = "") {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function decodeEntities(value = "") {
+  return value
+    .replaceAll("&amp;", "&")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&#39;", "'")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&nbsp;", " ");
+}
+
+function slugify(value = "") {
+  return value
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function write(relPath, content) {
+  const full = path.join(ROOT, relPath);
+  fs.mkdirSync(path.dirname(full), { recursive: true });
+  fs.writeFileSync(full, content, "utf8");
+}
+
+function jsonLdScripts(items) {
+  return items
+    .filter(Boolean)
+    .map(
+      (item) =>
+        `<script type="application/ld+json">${JSON.stringify(item).replaceAll("<", "\\u003c")}</script>`
+    )
+    .join("\n    ");
+}
+
+function makeHeroSvg(seedValue, palette, home = false) {
+  const W = 1600;
+  const H = 900;
+  let seed = (Math.imul(seedValue || 1, 2654435761) >>> 0) || 1;
+  const rand = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+
+  const ridge = (baseY, amplitude, step, fill, opacity = 1) => {
+    const points = [`-100,${H + 60}`];
+    let x = -100;
+    let high = true;
+    while (x < W + 120) {
+      const height = amplitude * (high ? 0.72 + rand() * 0.28 : 0.28 + rand() * 0.22);
+      const peakX = x + step * (0.65 + rand() * 0.35);
+      points.push(`${Math.round(peakX)},${Math.round(baseY - height)}`);
+      const valleyX = peakX + step * (0.4 + rand() * 0.22);
+      points.push(`${Math.round(valleyX)},${Math.round(baseY - amplitude * (0.1 + rand() * 0.12))}`);
+      x = valleyX;
+      high = !high;
+    }
+    points.push(`${W + 120},${H + 60}`);
+    return `<polygon points="${points.join(" ")}" fill="${fill}" opacity="${opacity}"/>`;
+  };
+
+  const sunX = home ? 1105 : 1010 + ((seedValue || 1) % 4) * 95;
+  const sunY = 232 + ((seedValue || 1) % 3) * 28;
+  const sunR = home ? 112 : 88 + ((seedValue || 1) % 3) * 9;
+  const hikerX = home ? 1145 : 1030 + ((seedValue || 1) % 4) * 82;
+  const hikerY = 748 + ((seedValue || 1) % 3) * 8;
+  const [m1, m2, m3] = palette.mountains;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${palette.sky[0]}"/>
+      <stop offset="0.62" stop-color="${palette.sky[1]}"/>
+      <stop offset="1" stop-color="${palette.foreground}"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="${palette.sun}" stop-opacity="0.98"/>
+      <stop offset="0.55" stop-color="${palette.sun}" stop-opacity="0.82"/>
+      <stop offset="1" stop-color="${palette.sun}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${palette.foreground}" stop-opacity="0"/>
+      <stop offset="1" stop-color="${palette.foreground}" stop-opacity="0.92"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="24"/></filter>
+  </defs>
+  <rect width="${W}" height="${H}" fill="url(#sky)"/>
+  <circle cx="${sunX}" cy="${sunY}" r="${sunR * 2.2}" fill="url(#sun)" opacity="0.42"/>
+  <circle cx="${sunX}" cy="${sunY}" r="${sunR}" fill="${palette.sun}" opacity="0.9"/>
+  <ellipse cx="${700 + ((seedValue || 1) % 5) * 55}" cy="${600 + ((seedValue || 1) % 3) * 18}" rx="760" ry="94" fill="#f1ddbb" opacity="0.13" filter="url(#blur)"/>
+  <g fill="none" stroke="#f4e2bd" stroke-opacity="0.075" stroke-width="1.4">
+    <path d="M-40 610 C 260 480 410 610 720 505 S 1280 430 1650 545"/>
+    <path d="M-40 660 C 260 540 440 655 760 560 S 1290 495 1650 600"/>
+    <path d="M-40 710 C 250 605 470 700 790 620 S 1300 560 1650 655"/>
+  </g>
+  ${ridge(660, 255, 210, m1, 0.96)}
+  ${ridge(728, 238, 180, m2, 0.98)}
+  ${ridge(798, 170, 150, m3, 1)}
+  ${ridge(860, 108, 130, palette.foreground, 1)}
+  <path d="M1280 940 C 1375 840 1310 770 1435 695 C 1480 665 1500 620 1525 585" fill="none" stroke="${palette.sun}" stroke-opacity="0.22" stroke-width="5" stroke-linecap="round"/>
+  <g transform="translate(${hikerX} ${hikerY}) scale(0.92)" fill="${palette.foreground}" opacity="0.88">
+    <circle cx="28" cy="0" r="11"/>
+    <path d="M19 14 C 10 27 12 48 16 64 L 21 64 L 27 43 L 34 68 L 41 67 L 37 37 L 49 32 L 55 12 L 43 8 L 33 20 Z"/>
+    <path d="M14 62 L 7 91 L 14 92 L 21 70 Z"/>
+    <path d="M35 64 L 41 91 L 48 90 L 41 61 Z"/>
+    <path d="M55 16 L 70 88" fill="none" stroke="${palette.foreground}" stroke-width="4" stroke-linecap="round"/>
+    <rect x="3" y="11" width="19" height="35" rx="8"/>
+  </g>
+  <rect y="560" width="${W}" height="340" fill="url(#bottomFade)"/>
+</svg>`;
+}
+
+function nav(active = "") {
+  const links = [
+    { key: "trails", label: "Trails", href: "/hiking-in-china/" },
+    { key: "about", label: "About", href: "/about/" },
+    { key: "method", label: "How we verify", href: "/about/#method" },
+  ];
+
+  return `<header class="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="${withBase("/")}" aria-label="luzhe home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M3 18.5 9.2 7l3.3 5.6L15 8.2l6 10.3H3Z" fill="currentColor"/><path d="m7.8 12.1 1.4 2.4 1.5-2.5" stroke="#141810" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-word">
+        <span class="brand-name">luzhe</span>
+        <span class="brand-cn">路者</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" data-nav-toggle><span class="sr-only">Menu</span></button>
+    <nav class="nav-links" aria-label="Primary" data-nav-links>
+      ${links
+        .map(
+          (link) =>
+            `<a href="${withBase(link.href)}"${active === link.key ? ' aria-current="page"' : ""}>${link.label}</a>`
+        )
+        .join("\n      ")}
+      <a class="nav-cta" href="${withBase("/hiking-in-china/")}">Find a trail</a>
+    </nav>
+  </div>
+</header>`;
+}
+
+function footer() {
+  return `<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="${withBase("/")}" aria-label="luzhe home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 18.5 9.2 7l3.3 5.6L15 8.2l6 10.3H3Z" fill="currentColor"/></svg>
+          </span>
+          <span class="brand-word"><span class="brand-name">luzhe</span><span class="brand-cn">路者</span></span>
+        </a>
+        <p>Field-verified China hiking routes and practical planning guides for international hikers. Built around official sources, local rules and clear uncertainty.</p>
+      </div>
+      <div>
+        <h2 class="footer-title">Explore</h2>
+        <div class="footer-links">
+          <a href="${withBase("/hiking-in-china/")}">All China routes</a>
+          <a href="${withBase("/hiking-in-china/#regions")}">Browse by region</a>
+          <a href="${withBase("/about/")}">About luzhe</a>
+        </div>
+      </div>
+      <div>
+        <h2 class="footer-title">Trust</h2>
+        <div class="footer-links">
+          <a href="${withBase("/about/#method")}">How we verify</a>
+          <a href="https://github.com/jumpfrog/luzhe.com/blob/main/docs/wave1-verification.md" target="_blank" rel="noopener">Verification log</a>
+          <a href="https://github.com/jumpfrog/luzhe.com/issues" target="_blank" rel="noopener">Report a correction</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 luzhe（路者）. Built for better trips.</span>
+      <span>Prices and access checked December 29, 2026. Always confirm with official scenic-area notices.</span>
+    </div>
+  </div>
+</footer>`;
+}
+
+function documentShell({ title, description, canonical, image, type = "website", jsonLd = [], body, bodyClass = "" }) {
+  const fullTitle = title.includes("luzhe") ? title : `${title} | luzhe`;
+  const ogImage = image ? absoluteUrl(image.replace(BASE_PATH, "")) : absoluteUrl("/assets/img/hero-home.svg");
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(fullTitle)}</title>
+  <meta name="description" content="${escapeHtml(description)}">
+  <link rel="canonical" href="${escapeHtml(canonical)}">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#0d100b">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="${type}">
+  <meta property="og:site_name" content="luzhe">
+  <meta property="og:title" content="${escapeHtml(fullTitle)}">
+  <meta property="og:description" content="${escapeHtml(description)}">
+  <meta property="og:url" content="${escapeHtml(canonical)}">
+  <meta property="og:image" content="${escapeHtml(ogImage)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(fullTitle)}">
+  <meta name="twitter:description" content="${escapeHtml(description)}">
+  <link rel="icon" href="${withBase("/assets/img/favicon.svg")}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="${withBase("/assets/css/style.css")}">
+  ${jsonLdScripts(jsonLd)}
+</head>
+<body class="${bodyClass}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  ${body}
+  <script src="${withBase("/assets/js/site.js")}" defer></script>
+</body>
+</html>
+`;
+}
+
+function readDrafts() {
+  const raw = fs.readFileSync(path.join(ROOT, "docs", "wave1-drafts.md"), "utf8").replace(/\r\n/g, "\n");
+  const parts = raw.split(/^## (\d+)\. .+$/gm);
+  const draftMap = new Map();
+
+  for (let index = 1; index < parts.length; index += 2) {
+    const num = Number(parts[index]);
+    let body = parts[index + 1] || "";
+    const lines = body.split("\n");
+    let start = 0;
+    while (start < lines.length && lines[start].trim() === "") start += 1;
+    if (lines[start]?.trim().startsWith("> **URL**:")) {
+      while (
+        start < lines.length &&
+        (lines[start].trim() === "" || lines[start].trimStart().startsWith(">"))
+      ) {
+        start += 1;
+      }
+    }
+    body = lines.slice(start).join("\n");
+    body = body.replace(/\n---\s*$/, "").trim();
+    body = body
+      .replace(/^### /gm, "# ")
+      .replace(/^#### /gm, "## ")
+      .replace(/^##### /gm, "### ");
+    draftMap.set(num, body);
+  }
+
+  return draftMap;
+}
+
+function renderRouteMarkdown(markdown) {
+  let html = marked.parse(markdown);
+  html = html.replace(/<h1>[\s\S]*?<\/h1>\s*/i, "");
+
+  html = html
+    .replace(/<table>/g, '<div class="table-wrap"><table class="data-table">')
+    .replace(/<\/table>/g, "</table></div>")
+    .replace(/<code>(https?:\/\/[^<]+)<\/code>/g, '<a class="source-link" href="$1" target="_blank" rel="noopener">$1</a>')
+    .replace(
+      /<p><strong>([^<]*\?)<\/strong><br\s*\/?>\s*([\s\S]*?)<\/p>/g,
+      '<div class="faq-card"><h3 class="faq-q">$1</h3><p>$2</p></div>'
+    )
+    .replace(
+      /<p><strong>(Last verified:[^<]+)<\/strong>\s*([\s\S]*?)<\/p>/g,
+      '<p class="last-verified">$1</p><p>$2</p>'
+    );
+
+  const toc = [];
+  const usedIds = new Map();
+  html = html.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (match, level, inner) => {
+    const text = decodeEntities(inner.replace(/<[^>]+>/g, "")).trim();
+    const base = slugify(text) || `section-${toc.length + 1}`;
+    const count = usedIds.get(base) || 0;
+    usedIds.set(base, count + 1);
+    const id = count === 0 ? base : `${base}-${count + 1}`;
+    if (level === "2") toc.push({ id, text });
+    return `<h${level} id="${id}">${inner}</h${level}>`;
+  });
+
+  return { html, toc };
+}
+
+function breadcrumbHtml(items) {
+  return `<div class="breadcrumb-wrap">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      ${items
+        .map((item, index) => {
+          const link = item.href
+            ? `<a href="${withBase(item.href)}">${escapeHtml(item.label)}</a>`
+            : `<span aria-current="page">${escapeHtml(item.label)}</span>`;
+          return index === 0 ? link : `<span aria-hidden="true">/</span>${link}`;
+        })
+        .join("\n      ")}
+    </nav>
+  </div>
+</div>`;
+}
+
+function routeCard(route, { showRank = true, lazy = true } = {}) {
+  return `<article class="route-card" data-route-region="${route.macro}" data-route-id="${route.num}">
+  <a class="route-card-media" href="${withBase(route.url)}" aria-label="${escapeHtml(route.cardTitle)}">
+    <img src="${withBase(`/assets/img/hero-${route.id}.svg`)}" alt="Editorial mountain illustration for ${escapeHtml(route.area)}" width="1600" height="900"${lazy ? ' loading="lazy"' : ""}>
+    ${showRank ? `<span class="route-rank">#${route.num}</span>` : ""}
+  </a>
+  <div class="route-card-body">
+    <span class="route-card-region">${escapeHtml(route.region)} · ${escapeHtml(route.area)}</span>
+    <h3><a href="${withBase(route.url)}">${escapeHtml(route.cardTitle)}</a></h3>
+    <p>${escapeHtml(route.tagline)}</p>
+    <div class="route-card-facts">
+      <span>${escapeHtml(route.days)}</span>
+      <span>Difficulty ${escapeHtml(route.difficulty)}</span>
+      <span>${escapeHtml(route.best)}</span>
+    </div>
+  </div>
+</article>`;
+}
+
+function homeJsonLd() {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "luzhe",
+      alternateName: "路者",
+      url: absoluteUrl("/"),
+      description:
+        "Field-verified China hiking routes and practical planning guides for international hikers.",
+      inLanguage: "en",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: "luzhe",
+      alternateName: "路者",
+      url: absoluteUrl("/"),
+      logo: absoluteUrl("/assets/img/favicon.svg"),
+    },
+  ];
+}
+
+function buildHome() {
+  const featured = ROUTES.slice(0, 6);
+  const heroImage = withBase("/assets/img/hero-home.svg");
+  const body = `${nav("")}
+<main id="main">
+  <section class="hero" style="--hero-image:url('${heroImage}')">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Field-verified China hiking</p>
+        <h1>Hike China<br>with <em>confidence.</em></h1>
+        <p class="hero-dek">Practical routes, honest access rules and season-aware planning for the mountains, gorges and sacred trails that make China unforgettable.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold btn-arrow" href="${withBase("/hiking-in-china/")}">Explore the 12 routes</a>
+          <a class="btn btn-ghost" href="${withBase("/about/#method")}">How we verify</a>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="Start here">
+        <p class="hero-panel-label">Start here</p>
+        <h2>Tiger Leaping Gorge</h2>
+        <p>Two days, 20–24 km, guesthouses every night and no guide required. The classic first multi-day trek in China.</p>
+        <a href="${withBase("/hiking-in-china/yunnan/tiger-leaping-gorge/")}">Read the 2-day itinerary →</a>
+        <div class="hero-stats">
+          <div><strong>12</strong><span>verified routes</span></div>
+          <div><strong>7</strong><span>macro regions</span></div>
+          <div><strong>Dec</strong><span>2026 checked</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="trust-strip" aria-label="Why trust luzhe">
+    <div class="container trust-grid">
+      <div class="trust-item"><span class="trust-icon">01</span><div><strong>Official-source checks</strong><span>Tickets, booking rules and closures</span></div></div>
+      <div class="trust-item"><span class="trust-icon">02</span><div><strong>2bulu route references</strong><span>Real tracks behind the planning notes</span></div></div>
+      <div class="trust-item"><span class="trust-icon">03</span><div><strong>Passport-ready advice</strong><span>ID rules for international visitors</span></div></div>
+      <div class="trust-item"><span class="trust-icon">04</span><div><strong>Season-aware planning</strong><span>Ice, monsoon and weather windows</span></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow eyebrow-dark">Wave 1 · 12 field-checked routes</p>
+          <h2>The trails that belong on a first China hiking list.</h2>
+          <p>Ranked for international hikers by iconic scenery, access, planning clarity and how well each route fits a real trip.</p>
+        </div>
+        <a class="section-link" href="${withBase("/hiking-in-china/")}">See all 12</a>
+      </div>
+      <div class="route-grid">
+        ${featured.map((route) => routeCard(route)).join("\n        ")}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow eyebrow-dark">Choose by trip style</p>
+          <h2>Three ways to start planning.</h2>
+        </div>
+      </div>
+      <div class="value-grid" style="--card-text:#141810">
+        <article class="about-list-item">
+          <span class="chip">First time in China</span>
+          <h3 style="font-family:var(--font-head);font-size:24px;margin:18px 0 8px;letter-spacing:-.03em">Icons with easy logistics</h3>
+          <p style="margin:0 0 18px;color:var(--muted);font-size:16px">Zhangjiajie, the Great Wall, Huangshan and Mount Tai. Big scenery with straightforward transport and ticketing.</p>
+          <a class="section-link" href="${withBase("/hiking-in-china/#route-list")}" data-quick-filter="East">Browse icons</a>
+        </article>
+        <article class="about-list-item">
+          <span class="chip">Classic multi-day treks</span>
+          <h3 style="font-family:var(--font-head);font-size:24px;margin:18px 0 8px;letter-spacing:-.03em">Guesthouses and mountain villages</h3>
+          <p style="margin:0 0 18px;color:var(--muted);font-size:16px">Tiger Leaping Gorge and Yubeng. Real trekking days, village beds and clear route logic for independent hikers.</p>
+          <a class="section-link" href="${withBase("/hiking-in-china/yunnan/tiger-leaping-gorge/")}">Start with Tiger Leaping Gorge</a>
+        </article>
+        <article class="about-list-item">
+          <span class="chip">Culture + mountains</span>
+          <h3 style="font-family:var(--font-head);font-size:24px;margin:18px 0 8px;letter-spacing:-.03em">Sacred peaks and temple trails</h3>
+          <p style="margin:0 0 18px;color:var(--muted);font-size:16px">Mount Hua, Mount Emei and Yading. Combine big landscapes with pilgrimage culture, temples and local food.</p>
+          <a class="section-link" href="${withBase("/hiking-in-china/shaanxi/mount-hua/")}">Explore sacred mountains</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-ink">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Why luzhe</p>
+          <h2>Less inspiration. More useful truth.</h2>
+          <p>China's best trails are not hard to find. The hard part is knowing which gate to use, what is closed this week and whether your passport will work at the ticket window. That is the job we do.</p>
+        </div>
+        <a class="section-link" href="${withBase("/about/#method")}">Read our method</a>
+      </div>
+      <div class="value-grid">
+        <article class="value-card"><span class="num">01</span><h3>Field-ready route snapshots</h3><p>Distance, ascent, difficulty, best months, gate or trailhead, and the practical details that change your day.</p></article>
+        <article class="value-card"><span class="num">02</span><h3>Passport and booking clarity</h3><p>What is real-name, what needs a separate reservation, and when international visitors should use a staffed channel.</p></article>
+        <article class="value-card"><span class="num">03</span><h3>Uncertainty is stated plainly</h3><p>If a route is weather-dependent, seasonally closed or changing during construction, we put that at the top — not in a footnote.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" style="--cta-image:url('${withBase("/assets/img/hero-home.svg")}')">
+    <div class="container cta-inner">
+      <div>
+        <h2>Pick a trail. Know before you go.</h2>
+        <p>Every Wave 1 route includes a 2bulu reference, official booking rules and a last-verified date.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-gold btn-arrow" href="${withBase("/hiking-in-china/")}">Browse all routes</a>
+        <a class="btn btn-ghost" href="${withBase("/about/")}">About luzhe</a>
+      </div>
+    </div>
+  </section>
+</main>
+${footer()}`;
+
+  write(
+    "index.html",
+    documentShell({
+      title: "luzhe | Field-verified China hiking routes",
+      description:
+        "Field-verified China hiking routes with practical route notes, official booking rules, seasonal closures and passport advice for international hikers.",
+      canonical: absoluteUrl("/"),
+      image: "/assets/img/hero-home.svg",
+      jsonLd: homeJsonLd(),
+      body,
+      bodyClass: "home-page",
+    })
+  );
+}
+
+function buildHub() {
+  const regions = ["all", ...MACRO_ORDER];
+  const filterButtons = regions
+    .map((region, index) => {
+      const label = region === "all" ? "All routes" : region;
+      return `<button class="filter-btn${index === 0 ? " is-active" : ""}" type="button" data-filter="${region}" aria-pressed="${index === 0}">${label}</button>`;
+    })
+    .join("\n        ");
+
+  const collectionJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "China Hiking Routes",
+    url: absoluteUrl("/hiking-in-china/"),
+    description:
+      "Twelve field-verified China hiking routes for international visitors, with official booking and seasonal checks.",
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: ROUTES.map((route, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: route.cardTitle,
+        url: absoluteUrl(route.url),
+      })),
+    },
+  };
+
+  const body = `${nav("trails")}
+<main id="main">
+  <section class="page-hero" style="--hero-image:url('${withBase("/assets/img/hero-home.svg")}')">
+    <div class="container">
+      <p class="eyebrow">Trail library · Wave 1</p>
+      <h1>China hiking routes,<br>field-verified.</h1>
+      <p>Twelve classic routes, ranked for international hikers and checked against 2bulu tracks, official ticket pages and current access rules.</p>
+    </div>
+  </section>
+  ${breadcrumbHtml([
+    { label: "Home", href: "/" },
+    { label: "China hiking routes" },
+  ])}
+  <section class="section" id="route-list">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow eyebrow-dark">Browse the collection</p>
+          <h2>From one-day icons to five-day mountain villages.</h2>
+          <p>Use the region filters or jump straight into a route. Every page includes a route snapshot, official booking rules, seasonality and safety notes.</p>
+        </div>
+      </div>
+      <div class="filter-bar" id="regions" role="group" aria-label="Filter routes by region">
+        ${filterButtons}
+      </div>
+      <p class="filter-count" data-filter-count>Showing 12 routes</p>
+      <div class="route-grid">
+        ${ROUTES.map((route) => routeCard(route)).join("\n        ")}
+      </div>
+    </div>
+  </section>
+  <section class="section section-ink">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">What “verified” means</p>
+          <h2>Three checks behind every route.</h2>
+          <p>We do not pretend that a website can replace the weather forecast or the ticket office. We do make the moving parts visible.</p>
+        </div>
+        <a class="section-link" href="${withBase("/about/#method")}">Read the full method</a>
+      </div>
+      <div class="value-grid">
+        <article class="value-card"><span class="num">01</span><h3>Track evidence</h3><p>A 2bulu GPS reference or track collection is recorded on each route page, with the caveat when the track covers an extended or shorter variant.</p></article>
+        <article class="value-card"><span class="num">02</span><h3>Official access rules</h3><p>Ticket prices, real-name reservations, passport handling, guide rules and special permits are checked against scenic-area or government sources.</p></article>
+        <article class="value-card"><span class="num">03</span><h3>Seasonal reality</h3><p>Monsoon, ice, peak crowds, cableway maintenance and route rotations are written into the page instead of hidden in fine print.</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+${footer()}`;
+
+  write(
+    "hiking-in-china/index.html",
+    documentShell({
+      title: "China Hiking Routes: 12 Field-Verified Trails | luzhe",
+      description:
+        "Browse 12 field-verified China hiking routes with 2bulu tracks, official ticket and passport rules, best seasons, difficulty and safety notes.",
+      canonical: absoluteUrl("/hiking-in-china/"),
+      image: "/assets/img/hero-home.svg",
+      jsonLd: [collectionJsonLd],
+      body,
+      bodyClass: "hub-page",
+    })
+  );
+}
+
+function buildRoutePage(route, markdown) {
+  const { html, toc } = renderRouteMarkdown(markdown);
+  const heroTitle = escapeHtml(route.h1).replace(
+    /\b(2|5)-Day\b/g,
+    '<span class="nowrap">$&</span>'
+  );
+  const tocLinks = toc
+    .map((item) => `<a href="#${item.id}">${escapeHtml(item.text)}</a>`)
+    .join("\n        ");
+  const tocMobileLinks = toc
+    .map((item) => `<a href="#${item.id}">${escapeHtml(item.text)}</a>`)
+    .join("\n        ");
+
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: route.h1,
+    description: route.meta,
+    datePublished: "2026-12-29",
+    dateModified: "2026-12-29",
+    inLanguage: "en",
+    mainEntityOfPage: absoluteUrl(route.url),
+    image: absoluteUrl(`/assets/img/hero-${route.id}.svg`),
+    author: { "@type": "Organization", name: "luzhe", alternateName: "路者", url: absoluteUrl("/") },
+    publisher: { "@type": "Organization", name: "luzhe", alternateName: "路者", url: absoluteUrl("/") },
+    about: { "@type": "TouristAttraction", name: route.cardTitle },
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "China hiking routes", item: absoluteUrl("/hiking-in-china/") },
+      { "@type": "ListItem", position: 3, name: route.cardTitle, item: absoluteUrl(route.url) },
+    ],
+  };
+
+  const related = [
+    ...ROUTES.filter((item) => item.num !== route.num && item.macro === route.macro),
+    ...ROUTES.filter((item) => item.num !== route.num && item.macro !== route.macro),
+  ].slice(0, 3);
+
+  const alert = route.alert
+    ? `<div class="route-alert"><strong>Before you go:</strong> ${escapeHtml(route.alertText)}</div>`
+    : "";
+
+  const body = `${nav("trails")}
+<main id="main">
+  <section class="route-hero" style="--hero-image:url('${withBase(`/assets/img/hero-${route.id}.svg`)}')">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Route ${String(route.num).padStart(2, "0")} · ${escapeHtml(route.region)}</p>
+        <h1>${heroTitle}</h1>
+        <p class="route-hero-dek">${escapeHtml(route.tagline)}</p>
+        <div class="route-hero-meta">
+          <span class="chip chip-dark">${escapeHtml(route.days)}</span>
+          <span class="chip chip-dark">${escapeHtml(route.distance)}</span>
+          <span class="chip chip-dark">Difficulty ${escapeHtml(route.difficulty)}</span>
+          <span class="chip chip-dark">${escapeHtml(route.best)}</span>
+        </div>
+      </div>
+      <aside class="status-card">
+        <div class="status-line"><span class="status-dot${route.alert ? " amber" : ""}"></span>${escapeHtml(route.badge)}</div>
+        <p>Researched for international hikers. Ticket, access and closure notes were last verified on ${VERIFIED}.</p>
+        <a href="#route-article">Read the full guide →</a>
+      </aside>
+    </div>
+  </section>
+  ${breadcrumbHtml([
+    { label: "Home", href: "/" },
+    { label: "China hiking routes", href: "/hiking-in-china/" },
+    { label: route.cardTitle },
+  ])}
+  <section class="route-main" id="route-article">
+    <div class="container route-layout">
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <nav>
+        ${tocLinks}
+        </nav>
+        <div class="toc-cta">
+          <strong>Plan with the snapshot</strong>
+          <span>Prices and access checked ${VERIFIED}. Confirm again before travel.</span>
+        </div>
+      </aside>
+      <article class="prose">
+        <details class="toc-mobile">
+          <summary>On this page</summary>
+          <nav>
+          ${tocMobileLinks}
+          </nav>
+        </details>
+        ${alert}
+        ${html}
+      </article>
+    </div>
+  </section>
+  <section class="related-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow eyebrow-dark">Keep planning</p>
+          <h2>More Wave 1 routes.</h2>
+        </div>
+        <a class="section-link" href="${withBase("/hiking-in-china/")}">All 12 routes</a>
+      </div>
+      <div class="route-grid">
+        ${related.map((item) => routeCard(item, { showRank: true })).join("\n        ")}
+      </div>
+    </div>
+  </section>
+</main>
+${footer()}`;
+
+  write(
+    `${route.url.replace(/^\//, "")}index.html`,
+    documentShell({
+      title: route.title,
+      description: route.meta,
+      canonical: absoluteUrl(route.url),
+      image: `/assets/img/hero-${route.id}.svg`,
+      type: "article",
+      jsonLd: [articleJsonLd, breadcrumbJsonLd],
+      body,
+      bodyClass: "route-page",
+    })
+  );
+}
+
+function buildAbout() {
+  const aboutJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: "About luzhe",
+    url: absoluteUrl("/about/"),
+    description:
+      "How luzhe researches China hiking routes using 2bulu track references, official ticket and access rules, seasonal checks and clear uncertainty.",
+    mainEntity: {
+      "@type": "Organization",
+      name: "luzhe",
+      alternateName: "路者",
+      url: absoluteUrl("/"),
+      logo: absoluteUrl("/assets/img/favicon.svg"),
+    },
+  };
+
+  const body = `${nav("about")}
+<main id="main">
+  <section class="page-hero" style="--hero-image:url('${withBase("/assets/img/hero-home.svg")}')">
+    <div class="container">
+      <p class="eyebrow">About luzhe · 路者</p>
+      <h1>China's outdoors,<br>explained for outsiders.</h1>
+      <p>We publish route guides that tell you what to book, when to go, what can close and where official information ends.</p>
+    </div>
+  </section>
+  ${breadcrumbHtml([
+    { label: "Home", href: "/" },
+    { label: "About luzhe" },
+  ])}
+  <section class="section" id="method">
+    <div class="container about-grid">
+      <div>
+        <p class="eyebrow eyebrow-dark">Our method</p>
+        <h2>A guide is only useful if it helps you make a decision.</h2>
+        <p>Most China hiking content is either beautiful inspiration with no logistics or a ticket listing with no route context. luzhe sits between the two: a field guide for international hikers who need to understand the trail, the access rules and the risk before they commit.</p>
+        <p>Our first collection covers 12 Wave 1 routes. Each page records a 2bulu track reference, the official ticket and reservation rules, the best season, and the closures most likely to affect a trip.</p>
+      </div>
+      <div>
+        <div class="about-list">
+          <div class="about-list-item"><strong>Official sources first</strong><span>Scenic-area and government notices are the primary source for prices, real-name booking, passport handling and closures.</span></div>
+          <div class="about-list-item"><strong>2bulu track references</strong><span>Each route records a public 2bulu track or track collection, including when the reference covers a longer or shorter variant.</span></div>
+          <div class="about-list-item"><strong>Uncertainty is part of the answer</strong><span>Weather-dependent routes, cableway upgrades and seasonal closures are stated plainly and dated.</span></div>
+          <div class="about-list-item"><strong>Corrections are public</strong><span>Found a changed price, a closed trail or a bad link? Open an issue on GitHub and we will re-check the source.</span></div>
+          <div class="about-list-item"><strong>No fake reviews or invented field tests</strong><span>We publish only what can be sourced or clearly described as editorial judgment.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section-sand">
+    <div class="container about-grid">
+      <div>
+        <p class="eyebrow eyebrow-dark">What comes next</p>
+        <h2>Routes first. Gear next.</h2>
+      </div>
+      <div>
+        <p>Wave 1 focuses on the routes international hikers ask about most: Zhangjiajie, the Great Wall, Huangshan, Tiger Leaping Gorge, Tianmen Mountain, Mount Tai, Mount Hua, Yading, Mount Emei, Wugong Mountain, Yubeng and Changbai Mountain.</p>
+        <p>Next we will publish China-specific gear reviews: footwear for wet stone steps, packs for multi-day village treks, shells for monsoon weather and the small kit that makes independent travel easier.</p>
+        <div class="hero-actions" style="margin-top:26px">
+          <a class="btn btn-dark btn-arrow" href="${withBase("/hiking-in-china/")}">Browse the routes</a>
+          <a class="btn btn-gold" href="https://github.com/jumpfrog/luzhe.com/issues" target="_blank" rel="noopener">Report a correction</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+${footer()}`;
+
+  write(
+    "about/index.html",
+    documentShell({
+      title: "About luzhe | How we verify China hiking routes",
+      description:
+        "How luzhe researches China hiking routes using 2bulu track references, official ticket and access rules, seasonal checks and clear uncertainty.",
+      canonical: absoluteUrl("/about/"),
+      image: "/assets/img/hero-home.svg",
+      jsonLd: [aboutJsonLd],
+      body,
+      bodyClass: "about-page",
+    })
+  );
+}
+
+function build404() {
+  const body = `${nav("")}
+<main id="main" class="not-found">
+  <div class="container">
+    <p class="eyebrow eyebrow-dark" style="justify-content:center">Lost trail</p>
+    <h1>404</h1>
+    <p>This page does not exist. Head back to the route library and pick a trail that does.</p>
+    <a class="btn btn-dark btn-arrow" href="${withBase("/hiking-in-china/")}">Browse all routes</a>
+  </div>
+</main>
+${footer()}`;
+
+  write(
+    "404.html",
+    documentShell({
+      title: "Page not found | luzhe",
+      description: "The page you requested could not be found.",
+      canonical: absoluteUrl("/404.html"),
+      body,
+      bodyClass: "not-found-page",
+    })
+  );
+}
+
+function buildSitemap() {
+  const urls = [
+    { loc: absoluteUrl("/"), priority: "1.0", changefreq: "weekly" },
+    { loc: absoluteUrl("/hiking-in-china/"), priority: "0.9", changefreq: "weekly" },
+    { loc: absoluteUrl("/about/"), priority: "0.5", changefreq: "monthly" },
+    ...ROUTES.map((route) => ({
+      loc: absoluteUrl(route.url),
+      priority: "0.8",
+      changefreq: "monthly",
+    })),
+  ];
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls
+  .map(
+    (item) => `  <url>
+    <loc>${escapeHtml(item.loc)}</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>${item.changefreq}</changefreq>
+    <priority>${item.priority}</priority>
+  </url>`
+  )
+  .join("\n")}
+</urlset>
+`;
+  write("sitemap.xml", xml);
+  write(
+    "robots.txt",
+    `User-agent: *\nAllow: /\n\nSitemap: ${absoluteUrl("/sitemap.xml")}\n`
+  );
+}
+
+function buildAssets() {
+  const css = fs.readFileSync(path.join(ROOT, "src", "styles.css"), "utf8");
+  const js = fs.readFileSync(path.join(ROOT, "src", "site.js"), "utf8");
+  write("assets/css/style.css", css);
+  write("assets/js/site.js", js);
+
+  write(
+    "assets/img/favicon.svg",
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#141810"/>
+  <circle cx="32" cy="32" r="23" fill="#b18a4f"/>
+  <path d="M14 44 28 20l7 11 5-7 12 20H14Z" fill="#141810"/>
+  <path d="m24 29 4 7 4-6" fill="none" stroke="#b18a4f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`
+  );
+
+  write("assets/img/hero-home.svg", makeHeroSvg(7, HOME_PALETTE, true));
+  ROUTES.forEach((route) => {
+    write(`assets/img/hero-${route.id}.svg`, makeHeroSvg(route.num, route.palette, false));
+  });
+}
+
+function main() {
+  const drafts = readDrafts();
+  buildAssets();
+  buildHome();
+  buildHub();
+  buildAbout();
+  build404();
+
+  for (const route of ROUTES) {
+    const markdown = drafts.get(route.num);
+    if (!markdown) {
+      throw new Error(`Missing draft for route ${route.num}: ${route.cardTitle}`);
+    }
+    buildRoutePage(route, markdown);
+  }
+
+  buildSitemap();
+  console.log(
+    `Built ${ROUTES.length} route pages + home, hub, about, 404, sitemap and robots for ${SITE_URL} (base path: ${BASE_PATH || "/"})`
+  );
+}
+
+main();
