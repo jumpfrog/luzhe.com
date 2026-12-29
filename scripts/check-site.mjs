@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const BASE_PATH = (process.env.BASE_PATH ?? "/luzhe.com").replace(/\/+$/, "");
+const BASE_PATH = (process.env.BASE_PATH ?? "/").replace(/\/+$/, "");
 const SKIP_DIRS = new Set(["node_modules", ".git", ".work", ".playwright-cli", "docs", "src", "scripts"]);
 
 function walk(dir, files = []) {

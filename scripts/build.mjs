@@ -5,8 +5,8 @@ import { marked } from "marked";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
-const SITE_URL = (process.env.SITE_URL || "https://jumpfrog.github.io/luzhe.com").replace(/\/+$/, "");
-const BASE_PATH = (process.env.BASE_PATH ?? "/luzhe.com").replace(/\/+$/, "");
+const SITE_URL = (process.env.SITE_URL || "https://www.luzhe.com").replace(/\/+$/, "");
+const BASE_PATH = (process.env.BASE_PATH ?? "/").replace(/\/+$/, "");
 const VERIFIED = "December 29, 2026";
 
 marked.setOptions({ gfm: true, breaks: false });

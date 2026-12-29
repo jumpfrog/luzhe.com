@@ -11,10 +11,10 @@ npm run build
 
 The build script reads the Wave 1 drafts in `docs/wave1-drafts.md` and generates the static site in the repository root.
 
-For local preview without the GitHub Pages base path:
+For local preview:
 
 ```powershell
-$env:BASE_PATH = ""
+$env:BASE_PATH = "/"
 $env:SITE_URL = "http://localhost:4173"
 npm run build
 ```
@@ -25,7 +25,7 @@ Default production build:
 npm run build
 ```
 
-This uses `SITE_URL=https://jumpfrog.github.io/luzhe.com` and `BASE_PATH=/luzhe.com`.
+This uses `SITE_URL=https://www.luzhe.com` and a root base path (`/`).
 
 ## Content workflow
 
