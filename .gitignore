@@ -5,3 +5,6 @@ Thumbs.db
 .tmp/
 .work/
 .playwright-cli/
+.env
+.env.*
+!.env.example

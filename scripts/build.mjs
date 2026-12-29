@@ -2,11 +2,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "marked";
+import { GALLERIES } from "../src/gallery.mjs";
+import { ROUTE_SIX } from "../src/route-six.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SITE_URL = (process.env.SITE_URL || "https://www.luzhe.com").replace(/\/+$/, "");
 const BASE_PATH = (process.env.BASE_PATH ?? "/").replace(/\/+$/, "");
+const IMAGE_BASE = (process.env.IMAGE_BASE || "https://img.luzhe.com").replace(/\/+$/, "");
+const IMAGE_VERSION = "20261229";
 const VERIFIED = "December 29, 2026";
 
 marked.setOptions({ gfm: true, breaks: false });
@@ -336,6 +340,106 @@ const ROUTES = [
   },
 ];
 
+const HOME_PHOTO = {
+  key: "home-hero.jpg",
+  author: "Robynne O",
+  source: "Unsplash",
+  page: "https://unsplash.com/photos/sandstone-pillars-in-zhangjiajie-national-park-CRvaC071ZXo",
+  license: "Unsplash License",
+};
+
+const ROUTE_PHOTOS = {
+  zhangjiajie: {
+    key: "zhangjiajie-hero.jpg",
+    author: "YHBae",
+    source: "Pixabay",
+    page: "https://pixabay.com/photos/zhangjiajie-landscape-travel-4356771/",
+    license: "Pixabay Content License",
+  },
+  "jinshanling-simatai": {
+    key: "jinshanling-simatai-hero.jpg",
+    author: "Vined",
+    source: "Pixabay",
+    page: "https://pixabay.com/photos/jinshanling-great-wall-beijing-1714198/",
+    license: "Pixabay Content License",
+  },
+  huangshan: {
+    key: "huangshan-hero.jpg",
+    author: "MIGUEL BAIXAULI",
+    source: "Unsplash",
+    page: "https://unsplash.com/photos/black-and-white-mountains-under-white-clouds-during-daytime-z8mmW-01Ats",
+    license: "Unsplash License",
+  },
+  "tiger-leaping-gorge": {
+    key: "tiger-leaping-gorge-hero.jpg",
+    author: "213852",
+    source: "Pixabay",
+    page: "https://pixabay.com/photos/china-tiger-leaping-gorge-mountains-317460/",
+    license: "Pixabay Content License",
+  },
+  "tianmen-mountain": {
+    key: "tianmen-mountain-hero.jpg",
+    author: "Sergio Kian",
+    source: "Unsplash",
+    page: "https://unsplash.com/photos/a-traditional-chinese-temple-on-a-rocky-cliff-kVw8D5kcetA",
+    license: "Unsplash License",
+  },
+  "mount-tai": {
+    key: "mount-tai-hero.jpg",
+    author: "Renxtong",
+    source: "Pixabay",
+    page: "https://pixabay.com/photos/the-scenery-tarzan-shandong-1736675/",
+    license: "Pixabay Content License",
+  },
+  "mount-hua": {
+    key: "mount-hua-hero.jpg",
+    author: "LabMike",
+    source: "Pixabay",
+    page: "https://pixabay.com/photos/hua-shan-chess-pavilion-china-4366980/",
+    license: "Pixabay Content License",
+  },
+  yading: {
+    key: "yading-hero.jpg",
+    author: "lovetrips",
+    source: "Pixabay",
+    page: "https://pixabay.com/photos/nature-travel-exploration-outdoors-7400022/",
+    license: "Pixabay Content License",
+  },
+  "mount-emei": {
+    key: "mount-emei-hero.jpg",
+    author: "April123_",
+    source: "Pixabay",
+    page: "https://pixabay.com/photos/tourist-attractions-mount-emei-2527996/",
+    license: "Pixabay Content License",
+  },
+  "wugong-mountain": {
+    key: "wugong-mountain-hero.jpg",
+    author: "eldridge",
+    source: "Pixabay",
+    page: "https://pixabay.com/photos/wugong-mountain-clouds-wind-around-852346/",
+    license: "Pixabay Content License",
+  },
+  yubeng: {
+    key: "yubeng-hero.jpg",
+    author: "sfkjrgk",
+    source: "Pixabay",
+    page: "https://pixabay.com/photos/mountain-snow-sunrise-yunnan-8047293/",
+    license: "Pixabay Content License",
+  },
+  "changbai-mountain": {
+    key: "changbai-mountain-hero.jpg",
+    author: "treellercoaster",
+    source: "Pixabay",
+    page: "https://pixabay.com/photos/changbai-mountain-heaven-lake-4929762/",
+    license: "Pixabay Content License",
+  },
+};
+
+for (const route of ROUTES) {
+  route.photo = ROUTE_PHOTOS[route.id];
+  if (!route.photo) throw new Error(`Missing photo metadata for ${route.id}`);
+}
+
 const MACRO_ORDER = ["North", "Northeast", "East", "Central", "Southwest", "Northwest"];
 
 function withBase(value = "/") {
@@ -346,6 +450,10 @@ function withBase(value = "/") {
 
 function absoluteUrl(value = "/") {
   return `${SITE_URL}${value.startsWith("/") ? value : `/${value}`}`;
+}
+
+function imageUrl(key) {
+  return `${IMAGE_BASE}/${key}?v=${IMAGE_VERSION}`;
 }
 
 function escapeHtml(value = "") {
@@ -542,7 +650,11 @@ function footer() {
 
 function documentShell({ title, description, canonical, image, type = "website", jsonLd = [], body, bodyClass = "" }) {
   const fullTitle = title.includes("luzhe") ? title : `${title} | luzhe`;
-  const ogImage = image ? absoluteUrl(image.replace(BASE_PATH, "")) : absoluteUrl("/assets/img/hero-home.svg");
+  const ogImage = !image
+    ? imageUrl(HOME_PHOTO.key)
+    : /^https?:\/\//.test(image)
+      ? image
+      : absoluteUrl(image.replace(BASE_PATH, ""));
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -610,6 +722,20 @@ function readDrafts() {
   return draftMap;
 }
 
+function readExtras() {
+  const file = path.join(ROOT, "docs", "wave1-expanded-guides.md");
+  const extraMap = new Map();
+  if (!fs.existsSync(file)) return extraMap;
+  const raw = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+  const parts = raw.split(/^# (\d+)\. .+$/gm);
+  for (let index = 1; index < parts.length; index += 2) {
+    const num = Number(parts[index]);
+    const body = (parts[index + 1] || "").replace(/\n---\s*$/, "").trim();
+    if (body) extraMap.set(num, body);
+  }
+  return extraMap;
+}
+
 function renderRouteMarkdown(markdown) {
   let html = marked.parse(markdown);
   html = html.replace(/<h1>[\s\S]*?<\/h1>\s*/i, "");
@@ -642,6 +768,30 @@ function renderRouteMarkdown(markdown) {
   return { html, toc };
 }
 
+const SIX_ASPECTS = [
+  ["eat", "Eat", "吃"],
+  ["stay", "Stay", "住"],
+  ["move", "Move", "行"],
+  ["see", "See", "游"],
+  ["buy", "Buy", "购"],
+  ["enjoy", "Enjoy", "娱"],
+];
+
+function sixAspectHtml(route) {
+  const data = ROUTE_SIX[route.id];
+  if (!data) return "";
+  return `<h2>Eat, stay, move, see, buy, enjoy</h2>
+<p class="route-six-intro">Use these six practical lenses to plan the trip: what to eat, where to sleep, how to get around, what to see, what to book or buy, and how to enjoy the place beyond the checklist.</p>
+<div class="six-grid">
+${SIX_ASPECTS.map(([key, en, zh], index) => `<article class="six-card six-${key}">
+  <div class="six-head"><span class="six-num">${String(index + 1).padStart(2, "0")}</span><h3>${en} · ${zh}</h3></div>
+  <ul>
+    ${(data[key] || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("\n    ")}
+  </ul>
+</article>`).join("\n")}
+</div>`;
+}
+
 function breadcrumbHtml(items) {
   return `<div class="breadcrumb-wrap">
   <div class="container">
@@ -662,7 +812,7 @@ function breadcrumbHtml(items) {
 function routeCard(route, { showRank = true, lazy = true } = {}) {
   return `<article class="route-card" data-route-region="${route.macro}" data-route-id="${route.num}">
   <a class="route-card-media" href="${withBase(route.url)}" aria-label="${escapeHtml(route.cardTitle)}">
-    <img src="${withBase(`/assets/img/hero-${route.id}.svg`)}" alt="Editorial mountain illustration for ${escapeHtml(route.area)}" width="1600" height="900"${lazy ? ' loading="lazy"' : ""}>
+    <img src="${imageUrl(route.photo.key)}" alt="${escapeHtml(route.cardTitle)} in ${escapeHtml(route.area)}, China" width="1600" height="900"${lazy ? ' loading="lazy"' : ""}>
     ${showRank ? `<span class="route-rank">#${route.num}</span>` : ""}
   </a>
   <div class="route-card-body">
@@ -703,7 +853,7 @@ function homeJsonLd() {
 
 function buildHome() {
   const featured = ROUTES.slice(0, 6);
-  const heroImage = withBase("/assets/img/hero-home.svg");
+  const heroImage = imageUrl(HOME_PHOTO.key);
   const body = `${nav("")}
 <main id="main">
   <section class="hero" style="--hero-image:url('${heroImage}')">
@@ -729,6 +879,7 @@ function buildHome() {
         </div>
       </aside>
     </div>
+    <a class="hero-credit" href="${HOME_PHOTO.page}" target="_blank" rel="noopener">Photo: ${escapeHtml(HOME_PHOTO.author)} / ${escapeHtml(HOME_PHOTO.source)}</a>
   </section>
 
   <section class="trust-strip" aria-label="Why trust luzhe">
@@ -805,7 +956,7 @@ function buildHome() {
     </div>
   </section>
 
-  <section class="cta-band" style="--cta-image:url('${withBase("/assets/img/hero-home.svg")}')">
+  <section class="cta-band" style="--cta-image:url('${heroImage}')">
     <div class="container cta-inner">
       <div>
         <h2>Pick a trail. Know before you go.</h2>
@@ -827,7 +978,7 @@ ${footer()}`;
       description:
         "Field-verified China hiking routes with practical route notes, official booking rules, seasonal closures and passport advice for international hikers.",
       canonical: absoluteUrl("/"),
-      image: "/assets/img/hero-home.svg",
+      image: imageUrl(HOME_PHOTO.key),
       jsonLd: homeJsonLd(),
       body,
       bodyClass: "home-page",
@@ -864,12 +1015,13 @@ function buildHub() {
 
   const body = `${nav("trails")}
 <main id="main">
-  <section class="page-hero" style="--hero-image:url('${withBase("/assets/img/hero-home.svg")}')">
+  <section class="page-hero" style="--hero-image:url('${imageUrl(HOME_PHOTO.key)}')">
     <div class="container">
       <p class="eyebrow">Trail library · Wave 1</p>
       <h1>China hiking routes,<br>field-verified.</h1>
       <p>Twelve classic routes, ranked for international hikers and checked against 2bulu tracks, official ticket pages and current access rules.</p>
     </div>
+    <a class="hero-credit" href="${HOME_PHOTO.page}" target="_blank" rel="noopener">Photo: ${escapeHtml(HOME_PHOTO.author)} / ${escapeHtml(HOME_PHOTO.source)}</a>
   </section>
   ${breadcrumbHtml([
     { label: "Home", href: "/" },
@@ -920,7 +1072,7 @@ ${footer()}`;
       description:
         "Browse 12 field-verified China hiking routes with 2bulu tracks, official ticket and passport rules, best seasons, difficulty and safety notes.",
       canonical: absoluteUrl("/hiking-in-china/"),
-      image: "/assets/img/hero-home.svg",
+      image: imageUrl(HOME_PHOTO.key),
       jsonLd: [collectionJsonLd],
       body,
       bodyClass: "hub-page",
@@ -950,7 +1102,7 @@ function buildRoutePage(route, markdown) {
     dateModified: "2026-12-29",
     inLanguage: "en",
     mainEntityOfPage: absoluteUrl(route.url),
-    image: absoluteUrl(`/assets/img/hero-${route.id}.svg`),
+    image: imageUrl(route.photo.key),
     author: { "@type": "Organization", name: "luzhe", alternateName: "路者", url: absoluteUrl("/") },
     publisher: { "@type": "Organization", name: "luzhe", alternateName: "路者", url: absoluteUrl("/") },
     about: { "@type": "TouristAttraction", name: route.cardTitle },
@@ -974,10 +1126,34 @@ function buildRoutePage(route, markdown) {
   const alert = route.alert
     ? `<div class="route-alert"><strong>Before you go:</strong> ${escapeHtml(route.alertText)}</div>`
     : "";
+  const gallery = GALLERIES[route.id] || [];
+  const gallerySection =
+    gallery.length > 0
+      ? `<section class="route-gallery-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow eyebrow-dark">Field gallery</p>
+          <h2>More scenes from ${escapeHtml(route.cardTitle)}.</h2>
+        </div>
+      </div>
+      <div class="route-gallery-grid">
+        ${gallery
+          .map(
+            (photo) => `<figure class="gallery-card">
+          <img src="${imageUrl(photo.key)}" alt="${escapeHtml(photo.caption)}" width="1200" height="800" loading="lazy">
+          <figcaption>${escapeHtml(photo.caption)}<span>Photo: <a href="${photo.page}" target="_blank" rel="noopener">${escapeHtml(photo.author)}</a> · ${escapeHtml(photo.source)}</span></figcaption>
+        </figure>`
+          )
+          .join("\n        ")}
+      </div>
+    </div>
+  </section>`
+      : "";
 
   const body = `${nav("trails")}
 <main id="main">
-  <section class="route-hero" style="--hero-image:url('${withBase(`/assets/img/hero-${route.id}.svg`)}')">
+  <section class="route-hero" style="--hero-image:url('${imageUrl(route.photo.key)}')">
     <div class="hero-inner">
       <div class="hero-copy">
         <p class="eyebrow">Route ${String(route.num).padStart(2, "0")} · ${escapeHtml(route.region)}</p>
@@ -996,6 +1172,7 @@ function buildRoutePage(route, markdown) {
         <a href="#route-article">Read the full guide →</a>
       </aside>
     </div>
+    <a class="hero-credit" href="${route.photo.page}" target="_blank" rel="noopener">Photo: ${escapeHtml(route.photo.author)} / ${escapeHtml(route.photo.source)}</a>
   </section>
   ${breadcrumbHtml([
     { label: "Home", href: "/" },
@@ -1026,6 +1203,7 @@ function buildRoutePage(route, markdown) {
       </article>
     </div>
   </section>
+  ${gallerySection}
   <section class="related-section">
     <div class="container">
       <div class="section-head">
@@ -1049,7 +1227,7 @@ ${footer()}`;
       title: route.title,
       description: route.meta,
       canonical: absoluteUrl(route.url),
-      image: `/assets/img/hero-${route.id}.svg`,
+      image: imageUrl(route.photo.key),
       type: "article",
       jsonLd: [articleJsonLd, breadcrumbJsonLd],
       body,
@@ -1059,6 +1237,22 @@ ${footer()}`;
 }
 
 function buildAbout() {
+  const credits = [
+    { label: "Home, trail library and About header", ...HOME_PHOTO },
+    ...ROUTES.map((route) => ({ label: route.cardTitle, ...route.photo })),
+    ...ROUTES.flatMap((route) =>
+      (GALLERIES[route.id] || []).map((photo, index) => ({
+        label: `${route.cardTitle} gallery ${index + 1}`,
+        ...photo,
+      }))
+    ),
+  ]
+    .map(
+      (item) =>
+        `<div class="credit-card"><strong>${escapeHtml(item.label)}</strong><span>Photo by <a href="${item.page}" target="_blank" rel="noopener">${escapeHtml(item.author)}</a> · ${escapeHtml(item.source)} · ${escapeHtml(item.license)}</span></div>`
+    )
+    .join("\n          ");
+
   const aboutJsonLd = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
@@ -1077,12 +1271,13 @@ function buildAbout() {
 
   const body = `${nav("about")}
 <main id="main">
-  <section class="page-hero" style="--hero-image:url('${withBase("/assets/img/hero-home.svg")}')">
+  <section class="page-hero" style="--hero-image:url('${imageUrl(HOME_PHOTO.key)}')">
     <div class="container">
       <p class="eyebrow">About luzhe · 路者</p>
       <h1>China's outdoors,<br>explained for outsiders.</h1>
       <p>We publish route guides that tell you what to book, when to go, what can close and where official information ends.</p>
     </div>
+    <a class="hero-credit" href="${HOME_PHOTO.page}" target="_blank" rel="noopener">Photo: ${escapeHtml(HOME_PHOTO.author)} / ${escapeHtml(HOME_PHOTO.source)}</a>
   </section>
   ${breadcrumbHtml([
     { label: "Home", href: "/" },
@@ -1123,6 +1318,20 @@ function buildAbout() {
       </div>
     </div>
   </section>
+  <section class="section" id="image-credits">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow eyebrow-dark">Image credits</p>
+          <h2>Real places. Real photographers.</h2>
+          <p>All destination photographs are used under the Unsplash License or Pixabay Content License and credited to their photographers. Each photo links back to its original source page.</p>
+        </div>
+      </div>
+      <div class="credit-grid">
+          ${credits}
+      </div>
+    </div>
+  </section>
 </main>
 ${footer()}`;
 
@@ -1133,7 +1342,7 @@ ${footer()}`;
       description:
         "How luzhe researches China hiking routes using 2bulu track references, official ticket and access rules, seasonal checks and clear uncertainty.",
       canonical: absoluteUrl("/about/"),
-      image: "/assets/img/hero-home.svg",
+      image: imageUrl(HOME_PHOTO.key),
       jsonLd: [aboutJsonLd],
       body,
       bodyClass: "about-page",
@@ -1214,14 +1423,19 @@ function buildAssets() {
 </svg>`
   );
 
-  write("assets/img/hero-home.svg", makeHeroSvg(7, HOME_PALETTE, true));
-  ROUTES.forEach((route) => {
-    write(`assets/img/hero-${route.id}.svg`, makeHeroSvg(route.num, route.palette, false));
-  });
+  const imageDir = path.join(ROOT, "assets", "img");
+  if (fs.existsSync(imageDir)) {
+    for (const file of fs.readdirSync(imageDir)) {
+      if (/^hero-.*\.svg$/.test(file)) {
+        fs.rmSync(path.join(imageDir, file), { force: true });
+      }
+    }
+  }
 }
 
 function main() {
   const drafts = readDrafts();
+  const extras = readExtras();
   buildAssets();
   buildHome();
   buildHub();
@@ -1229,9 +1443,21 @@ function main() {
   build404();
 
   for (const route of ROUTES) {
-    const markdown = drafts.get(route.num);
+    let markdown = drafts.get(route.num);
     if (!markdown) {
       throw new Error(`Missing draft for route ${route.num}: ${route.cardTitle}`);
+    }
+    const extra = extras.get(route.num);
+    if (extra) {
+      markdown = markdown.includes("\n## FAQ\n")
+        ? markdown.replace("\n## FAQ\n", `\n${extra}\n\n## FAQ\n`)
+        : `${markdown}\n\n${extra}`;
+    }
+    const sixHtml = sixAspectHtml(route);
+    if (sixHtml) {
+      markdown = markdown.includes("\n## FAQ\n")
+        ? markdown.replace("\n## FAQ\n", `\n${sixHtml}\n\n## FAQ\n`)
+        : `${markdown}\n\n${sixHtml}`;
     }
     buildRoutePage(route, markdown);
   }

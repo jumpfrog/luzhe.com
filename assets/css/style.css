@@ -379,6 +379,25 @@ input {
   pointer-events: none;
 }
 
+.hero-credit {
+  position: absolute;
+  right: 22px;
+  bottom: 14px;
+  z-index: 4;
+  max-width: min(520px, calc(100% - 44px));
+  color: rgba(255, 255, 255, 0.56);
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: right;
+  text-decoration: none;
+}
+
+.hero-credit:hover {
+  color: rgba(255, 255, 255, 0.86);
+}
+
 .hero-inner {
   width: min(1240px, calc(100% - 40px));
   margin-inline: auto;
@@ -1265,6 +1284,74 @@ input {
   color: var(--ink-700);
 }
 
+.route-six-intro {
+  margin: 0 0 20px !important;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.six-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 30px;
+}
+
+.six-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: 15px;
+  background: var(--white);
+  box-shadow: 0 8px 24px rgba(20, 24, 16, 0.035);
+}
+
+.six-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 12px;
+}
+
+.six-num {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--ink-900);
+  color: var(--gold-2);
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.six-card h3 {
+  margin: 0 !important;
+  font-family: var(--font-head);
+  font-size: 20px !important;
+  font-weight: 700;
+  line-height: 1.1 !important;
+  letter-spacing: -0.025em;
+}
+
+.six-card ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.six-card li {
+  margin: 0 0 10px;
+  color: var(--ink-700);
+  font-size: 15px;
+  line-height: 1.52;
+}
+
+.six-card li:last-child {
+  margin-bottom: 0;
+}
+
 .faq-card {
   margin: 12px 0;
   padding: 18px 20px;
@@ -1312,6 +1399,56 @@ input {
 }
 
 /* Related routes */
+
+.route-gallery-section {
+  padding: 78px 0 88px;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+
+.route-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.gallery-card {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: 0 8px 28px rgba(20, 24, 16, 0.05);
+}
+
+.gallery-card img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: var(--sand-100);
+}
+
+.gallery-card figcaption {
+  padding: 14px 17px 16px;
+  font-family: var(--font-head);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.gallery-card figcaption span {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.gallery-card figcaption a {
+  color: var(--gold-dark);
+  text-decoration: none;
+}
 
 .related-section {
   padding: 86px 0 104px;
@@ -1388,6 +1525,8 @@ input {
 /* About and utility pages */
 
 .page-hero {
+  position: relative;
+  overflow: hidden;
   padding: 180px 0 74px;
   background:
     linear-gradient(90deg, rgba(11, 14, 10, 0.94), rgba(11, 14, 10, 0.64)),
@@ -1454,6 +1593,39 @@ input {
   margin-top: 5px;
   color: var(--muted);
   font-size: 15px;
+}
+
+.credit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.credit-card {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.credit-card strong {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.credit-card span {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.credit-card a {
+  color: var(--gold-dark);
+  font-weight: 600;
 }
 
 .not-found {
@@ -1585,6 +1757,14 @@ input {
     grid-template-columns: 1fr;
     gap: 36px;
   }
+
+  .credit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .route-gallery-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 620px) {
@@ -1667,6 +1847,10 @@ input {
     margin-top: 46px;
   }
 
+  .six-grid {
+    grid-template-columns: 1fr;
+  }
+
   .table-wrap {
     overflow-x: visible;
     border-radius: 14px;
@@ -1720,6 +1904,13 @@ input {
   .footer-bottom {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .hero-credit {
+    right: 14px;
+    bottom: 10px;
+    max-width: calc(100% - 28px);
+    font-size: 10px;
   }
 }
 
