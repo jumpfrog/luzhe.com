@@ -70,6 +70,8 @@ const required = [
   "404.html",
   "about/index.html",
   "hiking-in-china/index.html",
+  "destinations/index.html",
+  "gear/index.html",
   "sitemap.xml",
   "robots.txt",
   "assets/css/style.css",

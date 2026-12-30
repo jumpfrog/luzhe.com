@@ -274,16 +274,17 @@
 
 ## 6. 信息架构与 URL 规范
 
-> **2026-12-30 结构修订**：线路频道统一采用五级结构：**首页 → 频道（Hiking in China）→ 大区（如 Southwest China）→ 目的地（如 Tiger Leaping Gorge）→ 线路（如 High Trail）**。长线可关联多个目的地（例如雨崩线经过 Deqin/Feilai Temple 与 Yubeng Village，长穿毕经过 Changpinggou 与 Bipenggou）。目的地页以连续叙述有机整合吃、住、行、游、购、娱，并展示来自 2bulu / 8264 / 马蜂窝 / 绿野的网友实战笔记；不再使用六宫格。旧线路 URL 保留静态跳转页。
+> **2026-12-30 结构修订**：一级频道拆分为 **Destinations / Routes / Gear**。目的地频道采用 `/destinations/ → /destinations/{region}/ → /destinations/{region}/{destination}/`；线路频道采用 `/hiking-in-china/ → /hiking-in-china/{region}/ → /hiking-in-china/{region}/{route}/`。长线通过“线路 ↔ 多目的地”关联（例如雨崩线经过 Deqin/Feilai Temple 与 Yubeng Village，长穿毕经过 Changpinggou 与 Bipenggou）。目的地页以连续叙述有机整合吃、住、行、游、购、娱，并展示来自 2bulu / 8264 / 马蜂窝 / 绿野的网友实战笔记；不再使用六宫格。旧线路与旧目的地 URL 全部保留静态跳转页。
 
-### 6.0 五级 URL 示例
+### 6.0 三频道 URL 示例
 
-| 层级 | URL 模式 | 示例 |
+| 频道 | 层级与 URL 模式 | 示例 |
 |---|---|---|
-| 频道 | `/hiking-in-china/` | `/hiking-in-china/` |
-| 大区 | `/hiking-in-china/{region}/` | `/hiking-in-china/southwest/` |
-| 目的地 | `/hiking-in-china/{region}/{destination}/` | `/hiking-in-china/southwest/tiger-leaping-gorge/` |
-| 线路 | `/hiking-in-china/{region}/{destination}/{route}/` | `/hiking-in-china/southwest/tiger-leaping-gorge/high-trail/` |
+| Destinations | `/destinations/ → /destinations/{region}/ → /destinations/{region}/{destination}/` | `/destinations/southwest/tiger-leaping-gorge/` |
+| Routes | `/hiking-in-china/ → /hiking-in-china/{region}/ → /hiking-in-china/{region}/{route}/` | `/hiking-in-china/southwest/tiger-leaping-gorge-high-trail/` |
+| Gear | `/gear/ → /gear/{category}/` | `/gear/hiking-boots/` |
+
+> 线路与目的地是多对多关系：线路页列出经过的目的地，目的地页列出经过的线路。
 
 > 下文 6.2 的原 URL 表为早期版本，涉及线路频道的 URL 以本节五级结构为准。
 

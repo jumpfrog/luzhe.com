@@ -13,6 +13,18 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://www.luzhe.com/destinations/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.luzhe.com/gear/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.luzhe.com/about/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
@@ -61,271 +73,349 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/central/zhangjiajie/</loc>
+    <loc>https://www.luzhe.com/destinations/north/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.luzhe.com/destinations/northeast/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.luzhe.com/destinations/east/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.luzhe.com/destinations/central/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.luzhe.com/destinations/south/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.luzhe.com/destinations/southwest/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.luzhe.com/destinations/northwest/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.luzhe.com/destinations/central/zhangjiajie/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/north/jinshanling-simatai/</loc>
+    <loc>https://www.luzhe.com/destinations/north/jinshanling-simatai/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/east/huangshan/</loc>
+    <loc>https://www.luzhe.com/destinations/east/huangshan/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/southwest/tiger-leaping-gorge/</loc>
+    <loc>https://www.luzhe.com/destinations/southwest/tiger-leaping-gorge/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/southwest/halfway-village/</loc>
+    <loc>https://www.luzhe.com/destinations/southwest/halfway-village/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/east/mount-tai/</loc>
+    <loc>https://www.luzhe.com/destinations/east/mount-tai/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/northwest/mount-hua/</loc>
+    <loc>https://www.luzhe.com/destinations/northwest/mount-hua/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/southwest/yading/</loc>
+    <loc>https://www.luzhe.com/destinations/southwest/yading/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/southwest/mount-emei/</loc>
+    <loc>https://www.luzhe.com/destinations/southwest/mount-emei/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/central/wugong-mountain/</loc>
+    <loc>https://www.luzhe.com/destinations/central/wugong-mountain/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/central/longshan-village/</loc>
+    <loc>https://www.luzhe.com/destinations/central/longshan-village/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/southwest/yubeng-village/</loc>
+    <loc>https://www.luzhe.com/destinations/southwest/yubeng-village/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/southwest/deqin-feilai-temple/</loc>
+    <loc>https://www.luzhe.com/destinations/southwest/deqin-feilai-temple/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/northeast/changbai-mountain/</loc>
+    <loc>https://www.luzhe.com/destinations/northeast/changbai-mountain/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/southwest/siguniang/</loc>
+    <loc>https://www.luzhe.com/destinations/southwest/siguniang/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/southwest/changpinggou/</loc>
+    <loc>https://www.luzhe.com/destinations/southwest/changpinggou/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/southwest/bipenggou/</loc>
+    <loc>https://www.luzhe.com/destinations/southwest/bipenggou/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/southwest/haba-snow-mountain/</loc>
+    <loc>https://www.luzhe.com/destinations/southwest/haba-snow-mountain/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/east/wuyi-mountain/</loc>
+    <loc>https://www.luzhe.com/destinations/east/wuyi-mountain/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/central/laojun-mountain/</loc>
+    <loc>https://www.luzhe.com/destinations/central/laojun-mountain/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/south/sai-kung/</loc>
+    <loc>https://www.luzhe.com/destinations/south/sai-kung/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/south/sai-wan-ham-tin/</loc>
+    <loc>https://www.luzhe.com/destinations/south/sai-wan-ham-tin/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/south/longji-rice-terraces/</loc>
+    <loc>https://www.luzhe.com/destinations/south/longji-rice-terraces/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/south/xingping/</loc>
+    <loc>https://www.luzhe.com/destinations/south/xingping/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/south/yulong-river/</loc>
+    <loc>https://www.luzhe.com/destinations/south/yulong-river/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/central/zhangjiajie/national-forest-park/</loc>
+    <loc>https://www.luzhe.com/gear/hiking-boots/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/north/jinshanling-simatai/great-wall-hike/</loc>
+    <loc>https://www.luzhe.com/gear/backpacks/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/east/huangshan/south-to-summit/</loc>
+    <loc>https://www.luzhe.com/gear/waterproof-hiking-jackets/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/southwest/tiger-leaping-gorge/high-trail/</loc>
+    <loc>https://www.luzhe.com/gear/trekking-poles/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/central/zhangjiajie/tianmen-mountain/</loc>
+    <loc>https://www.luzhe.com/gear/headlamps/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/east/mount-tai/sunrise-hike/</loc>
+    <loc>https://www.luzhe.com/gear/water-filters/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/northwest/mount-hua/summit-loop/</loc>
+    <loc>https://www.luzhe.com/hiking-in-china/central/zhangjiajie-national-forest-park/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/southwest/yading/milk-lake/</loc>
+    <loc>https://www.luzhe.com/hiking-in-china/north/jinshanling-simatai-great-wall/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/southwest/mount-emei/golden-summit/</loc>
+    <loc>https://www.luzhe.com/hiking-in-china/east/huangshan-south-to-summit/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/central/wugong-mountain/ridge-traverse/</loc>
+    <loc>https://www.luzhe.com/hiking-in-china/southwest/tiger-leaping-gorge-high-trail/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/southwest/yubeng-village/inner-kora/</loc>
+    <loc>https://www.luzhe.com/hiking-in-china/central/tianmen-mountain-cable-car/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/northeast/changbai-mountain/north-west-slopes/</loc>
+    <loc>https://www.luzhe.com/hiking-in-china/east/mount-tai-sunrise-hike/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/southwest/siguniang/dafeng-climb/</loc>
+    <loc>https://www.luzhe.com/hiking-in-china/northwest/mount-hua-summit-loop/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/southwest/changpinggou/changchuanbi-traverse/</loc>
+    <loc>https://www.luzhe.com/hiking-in-china/southwest/yading-milk-lake-five-color-lake/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/southwest/haba-snow-mountain/summit-climb/</loc>
+    <loc>https://www.luzhe.com/hiking-in-china/southwest/mount-emei-golden-summit/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/east/wuyi-mountain/tianyou-peak/</loc>
+    <loc>https://www.luzhe.com/hiking-in-china/central/wugong-ridge-traverse/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/central/laojun-mountain/golden-summit/</loc>
+    <loc>https://www.luzhe.com/hiking-in-china/southwest/yubeng-inner-kora/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/south/sai-kung/maclehose-1-2/</loc>
+    <loc>https://www.luzhe.com/hiking-in-china/northeast/changbai-north-west-slopes/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/south/longji-rice-terraces/pingan-jinkeng/</loc>
+    <loc>https://www.luzhe.com/hiking-in-china/southwest/siguniang-dafeng-climb/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.luzhe.com/hiking-in-china/south/xingping/yangshuo-li-river/</loc>
+    <loc>https://www.luzhe.com/hiking-in-china/southwest/changchuanbi-traverse/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.luzhe.com/hiking-in-china/southwest/haba-summit-climb/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.luzhe.com/hiking-in-china/east/wuyi-tianyou-peak/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.luzhe.com/hiking-in-china/central/laojun-mountain-golden-summit/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.luzhe.com/hiking-in-china/south/maclehose-trail-1-2/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.luzhe.com/hiking-in-china/south/longji-pingan-jinkeng/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.luzhe.com/hiking-in-china/south/yangshuo-li-river/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
