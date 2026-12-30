@@ -311,4 +311,212 @@ export const ROUTE_SIX = {
       "In summer, photograph the alpine flowers on the West Slope; in winter, enjoy the snow scenery and hot-spring hotels, but expect weather closures.",
     ],
   },
+  "siguniang-dafeng": {
+    eat: [
+      "In Siguniang Town, try yak hotpot, Tibetan noodles, tsampa and Sichuan dishes. Eat simple, high-carb meals and avoid alcohol on your first night at 3,200 m.",
+      "Base camp food is basic. Bring electrolytes, snack bars and easy-to-eat food even if your guide provides meals.",
+    ],
+    stay: [
+      "Sleep in Siguniang Town before the climb to acclimatise and meet your guide.",
+      "The base camp night is in a lodge or tent arranged by your guide. Expect cold temperatures and basic facilities.",
+    ],
+    move: [
+      "Travel by private car or long-distance bus from Chengdu to Siguniang Town; the drive takes four to five hours over high passes.",
+      "Your guide arranges the scenic-area bus and trailhead transfer. Do not book a flight from Chengdu on the same night you descend.",
+    ],
+    see: [
+      "The route climbs through Changpinggou valley to DaFeng base camp and the 5,025 m summit, with the other Siguniang peaks in view.",
+      "The summit is a guided mountaineering objective. Treat the valley views as part of the climb, not a separate sightseeing add-on.",
+    ],
+    buy: [
+      "Buy the scenic ticket and bus from the official platform, then pay for guide and mountaineering registration. Independent summit attempts are not allowed.",
+      "Rent technical gear through your guide and buy snacks and water in Siguniang Town. Carry your passport for real-name registration.",
+    ],
+    enjoy: [
+      "The summit sunrise and the feeling of standing on your first 5,000 m peak are the rewards—if the weather and your body allow.",
+      "Photograph the surrounding peaks from base camp in the afternoon and from the ridge at dawn. Keep the camera battery warm inside your jacket.",
+    ],
+  },
+  "changchuanbi": {
+    eat: [
+      "Stock up on breakfast food, instant meals and high-energy snacks in Siguniang Town. Trail meals are cooked on a stove or provided by your guide.",
+      "Water comes from streams; carry a filter or purification tablets. Keep one day of emergency food in your pack.",
+    ],
+    stay: [
+      "Night one is around Muluozi, at the edge of the Changpinggou valley; night two is at a designated camp on the Bipenggou side chosen by your guide.",
+      "Carry a warm sleeping bag and insulating mat. Nights are cold even in summer, and weather can change quickly.",
+    ],
+    move: [
+      "Start from Siguniang Town and enter Changpinggou early. The traverse finishes at Bipenggou, roughly three hours from Chengdu.",
+      "Arrange a driver to collect you at the Bipenggou gate. The full crossing requires a guide and registration; do not plan it as a solo hike.",
+    ],
+    see: [
+      "Highlights include the long Changpinggou valley, Muluozi, Chazigou, the 4,668 m pass and the lakes and waterfalls of Bipenggou.",
+      "The pass is the crux. If snow, fog or lightning makes it unsafe, your guide may turn the group back.",
+    ],
+    buy: [
+      "Buy real-name tickets for both valleys and keep the receipts. Guide, registration and camping arrangements are separate.",
+      "Buy or rent a 45–60 L pack, trekking poles and waterproof gear in Chengdu or Siguniang Town. Carry cash for village services.",
+    ],
+    enjoy: [
+      "Autumn gives the clearest air and golden larches in Bipenggou; early morning is best for photographs of the Siguniang peaks.",
+      "The reward is a genuine valley-to-valley journey. Keep a spare day for weather rather than rushing the exit.",
+    ],
+  },
+  "haba-snow-mountain": {
+    eat: [
+      "Haba Village guesthouses serve Tibetan and Naxi meals: yak meat, noodles, rice, potatoes and vegetables. Base camp meals are simple.",
+      "Carry electrolyte tablets, snacks and easy calories for summit day. Eat early the night before and drink water steadily.",
+    ],
+    stay: [
+      "Acclimatise for a night in Shangri-La, then sleep in Haba Village before the trek. Base camp is a dormitory or tent arranged by your guide.",
+      "Keep a spare night after the climb. Summit attempts are often delayed by wind or snow.",
+    ],
+    move: [
+      "Haba Village is two to three hours by car from Shangri-La or three to four hours from Lijiang. Your guide can arrange pickup.",
+      "The climb starts in the village. Day 1 reaches base camp; Day 2 is the pre-dawn summit push; Day 3 descends to the village.",
+    ],
+    see: [
+      "The route passes farmland, forest and high pasture before reaching base camp and the snow ridge at 5,396 m.",
+      "On a clear morning, the summit looks across the Haba range toward Tiger Leaping Gorge and the Jinsha River.",
+    ],
+    buy: [
+      "Pay the local registration and environmental fee through your licensed guide. Independent climbing is not permitted.",
+      "Confirm what technical gear your guide provides—helmet, harness, ice axe and crampons—before renting or buying elsewhere.",
+    ],
+    enjoy: [
+      "Sunrise on the summit ridge is the goal, but the guide’s weather call comes first. A safe return to base camp is still a successful climb.",
+      "Photograph the snow ridge in morning light and keep spare batteries warm inside your jacket.",
+    ],
+  },
+  "wuyi-mountain": {
+    eat: [
+      "Try Wuyi rock tea, bamboo shoots, river fish, smoked goose and mushroom dishes. Tea houses around the scenic area are part of the experience.",
+      "Carry water and snacks for the trails. Sit-down meals are easiest in Wuyishan city or near the scenic-area entrance.",
+    ],
+    stay: [
+      "Wuyishan city has the widest choice of hotels and restaurants; the scenic-area entrance has quieter resorts and guesthouses.",
+      "One night is enough for the highlights, two nights lets you combine hiking, tea tasting and the bamboo raft without rushing.",
+    ],
+    move: [
+      "Take a high-speed train to Wuyishan North or fly to Wuyishan Airport, then take a taxi or bus to the visitor centre.",
+      "Scenic shuttles connect the trailheads. Start early for Tianyou Peak and use the shuttle between the river and tea valleys.",
+    ],
+    see: [
+      "Classic sights include Tianyou Peak, Yixiantian, the Dahongpao tea grove, Shuilian Cave and Wuyi Palace.",
+      "The Nine-Bend River bamboo raft is the best way to see the cliffs from the water. Book it as a separate experience.",
+    ],
+    buy: [
+      "Buy a real-name one-, two- or three-day scenic ticket and carry your passport. The bamboo raft and other attractions cost extra.",
+      "Buy Wuyi rock tea from a reputable tea shop or producer. Pack it well; tea is fragile and absorbs smells.",
+    ],
+    enjoy: [
+      "Morning mist over the Nine-Bend River is the classic photograph. Stay off wet rocks and out of closed areas.",
+      "Slow down for a tea tasting and a riverside walk; Wuyi is as much a cultural landscape as a hiking destination.",
+    ],
+  },
+  "laojun-mountain": {
+    eat: [
+      "Try Henan country food in Luanchuan: stewed noodles, mountain vegetables, tofu and steamed buns.",
+      "Summit snacks and instant noodles are expensive. Carry water, lunch and high-energy snacks for the full or night route.",
+    ],
+    stay: [
+      "Luanchuan town has the best hotels and restaurants; the scenic-area entrance is convenient for an early start or night climb.",
+      "There is no need to camp for sunrise. Stay near the gate, check the weather and start early or hike overnight in stable conditions.",
+    ],
+    move: [
+      "Take a high-speed train to Luoyang Longmen, then a bus or private car to Luanchuan and the scenic area; allow two to three hours.",
+      "Cable cars and the sightseeing cart save the longest climbs. The full reverse route and night climb are for fit hikers only.",
+    ],
+    see: [
+      "The Golden Summit, Ten-Mile Painting Screen and South Heavenly Gate are the headline sights.",
+      "Winter rime, summer cloud seas and Taoist temples make the summit worth visiting in different seasons, but weather can close paths.",
+    ],
+    buy: [
+      "Reserve the CNY 100 real-name ticket online one to seven days ahead. Cable cars, cart and elevator cost extra; no guide is required.",
+      "Buy traction devices in winter and carry a headlamp for the night route. Avoid buying expensive summit souvenirs before the cable-car queues.",
+    ],
+    enjoy: [
+      "Sunrise and the sea of clouds are best after a cold front. Arrive early and be prepared for crowds on clear weekends.",
+      "The night climb is a memorable way to reach the Golden Summit without a midday queue, but only in safe, snow-free conditions.",
+    ],
+  },
+  "maclehose-trail": {
+    eat: [
+      "Eat well in Sai Kung town before you start. Seasonal kiosks at Sai Wan and Ham Tin sell drinks and simple food, but supplies are unreliable.",
+      "Carry trail snacks, lunch and at least 2–3 litres of water. A water filter is useful for uncertain taps and streams.",
+    ],
+    stay: [
+      "Camp at the designated campsites at Sai Wan or Ham Tin; both have basic facilities and beach access.",
+      "Stay in Sai Kung town before or after the hike if you prefer hotels and restaurants. Camp only in designated areas.",
+    ],
+    move: [
+      "Bus 94 connects Sai Kung with Pak Tam Chung and Pak Tam Au. The 9A minibus to the East Dam runs seasonally.",
+      "For a one-day hike, start at the East Dam and finish at Pak Tam Au. For the full 24 km, start at Pak Tam Chung.",
+    ],
+    see: [
+      "Highlights include the High Island Reservoir East Dam, Long Ke Wan, Sai Wan, Ham Tin Wan and the climb over Chui Tung Au.",
+      "The route is in Hong Kong Country Parks. Stay on marked trails and follow AFCD notices.",
+    ],
+    buy: [
+      "There is no ticket or permit for hiking. Bring cash for buses, kiosks and campsite supplies; cards are not reliable on the trail.",
+      "Buy camping gas and water in Sai Kung. Take all rubbish out and do not light campfires.",
+    ],
+    enjoy: [
+      "Beach camping and sunset over the South China Sea are the rewards for splitting the route over two days.",
+      "Swim only at beaches with lifeguards. Carry a headlamp for the campsite and a dry bag for electronics.",
+    ],
+  },
+  "longji-rice-terraces": {
+    eat: [
+      "Try bamboo-tube rice, cured pork, mountain vegetables and local rice wine in the village guesthouses.",
+      "Small shops sell water and snacks, but menus shrink in quiet seasons. Carry cash for family-run restaurants.",
+    ],
+    stay: [
+      "Stay in Ping’an for the easiest access, or Dazhai/Jinkeng for bigger terraces and more walking.",
+      "Ask for a room with a terrace view and leave large luggage in Guilin or Yangshuo.",
+    ],
+    move: [
+      "Take a high-speed train to Guilin North or Guilin West, then a bus or private car to Longsheng and the scenic area; allow about two hours.",
+      "Shuttles connect the ticket office with Ping’an and Dazhai. The Jinkeng cable car saves the climb if you are short on time.",
+    ],
+    see: [
+      "Ping’an’s Seven Stars with the Moon and Nine Dragons and Five Tigers are the classic viewpoints.",
+      "Jinkeng’s West Hill Shaole, Thousand-Layer Terraces and Golden Buddha Peak are larger and more dramatic.",
+    ],
+    buy: [
+      "Buy the scenic-area ticket and pay village shuttles separately. Carry your passport for real-name ticketing.",
+      "Buy local tea, rice wine and crafts from village shops. Avoid “antique” trinkets sold by touts.",
+    ],
+    enjoy: [
+      "Sunrise and sunset are the best photography times. Spring water mirrors and autumn gold are the two headline seasons.",
+      "Walk between villages in the early morning before tour groups arrive, then slow down for tea on a guesthouse terrace.",
+    ],
+  },
+  yangshuo: {
+    eat: [
+      "Try Yangshuo beer fish, stuffed snails, bamboo rice and Guilin rice noodles in family-run restaurants away from the bus station.",
+      "Carry water and snacks on cycling days. Village cafés along the Yulong River are good for a mid-ride break.",
+    ],
+    stay: [
+      "Yangshuo town is convenient for transport, food and nightlife; Xingping and Yulong River villages are quieter and more scenic.",
+      "Stay two nights to combine a Li River day with a Yulong River cycling day.",
+    ],
+    move: [
+      "Take a high-speed train to Yangshuo Station, then a bus or taxi to Yangshuo town in about 30–40 minutes.",
+      "Use a bicycle, taxi or raft to connect trail sections. There is no continuous riverside footpath along the entire Li River.",
+    ],
+    see: [
+      "Walk a riverside section between Yangdi and Xingping, climb Xianggong Hill for the classic karst panorama and explore Xingping Old Town.",
+      "Cycle the Yulong River between Gongnong Bridge, Chaoyang Wharf, Jiuxian and Fuli Bridge.",
+    ],
+    buy: [
+      "Public paths are free. Li River cruises, Yulong River bamboo rafts and Xianggong Hill are separate paid products; buy from official offices.",
+      "Rent a decent bicycle and helmet in Yangshuo town. Keep valuables in a dry bag on raft days.",
+    ],
+    enjoy: [
+      "Sunrise from Xianggong Hill and late-afternoon light on the Yulong River are the best photographic moments.",
+      "Do not swim in the Li River. Enjoy the karst scenery from the paths, rafts and village cafés instead.",
+    ],
+  },
 };

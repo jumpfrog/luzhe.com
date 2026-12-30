@@ -11,7 +11,7 @@ const SITE_URL = (process.env.SITE_URL || "https://www.luzhe.com").replace(/\/+$
 const BASE_PATH = (process.env.BASE_PATH ?? "/").replace(/\/+$/, "");
 const IMAGE_BASE = (process.env.IMAGE_BASE || "https://img.luzhe.com").replace(/\/+$/, "");
 const IMAGE_VERSION = "20261229";
-const VERIFIED = "December 29, 2026";
+const VERIFIED = "December 30, 2026";
 
 marked.setOptions({ gfm: true, breaks: false });
 
@@ -338,6 +338,169 @@ const ROUTES = [
       foreground: "#0d1721",
     },
   },
+  {
+    num: 13,
+    id: "siguniang-dafeng",
+    url: "/hiking-in-china/sichuan/siguniang-dafeng/",
+    h1: "Mount Siguniang DaFeng Hike: Your First 5,000-Metre Peak",
+    cardTitle: "Mount Siguniang DaFeng",
+    title: "Mount Siguniang DaFeng Hike: 5,025 m Beginner Peak Guide",
+    meta: "Plan a guided Mount Siguniang DaFeng climb: 3-day itinerary, permits, guide rules, altitude, gear, best season and transport from Chengdu.",
+    region: "Sichuan",
+    macro: "Southwest",
+    area: "Siguniang Mountain",
+    days: "3 days",
+    distance: "15–20 km",
+    difficulty: "4/5",
+    best: "Jun–Oct",
+    tagline: "A guided first 5,000-metre snow peak beneath the Siguniang range.",
+    badge: "Guided summit · registration required",
+    alert: true,
+    alertText:
+      "Mountaineering registration and a licensed guide are required for DaFeng. Independent summit attempts are not permitted.",
+  },
+  {
+    num: 14,
+    id: "changchuanbi",
+    url: "/hiking-in-china/sichuan/changchuanbi/",
+    h1: "Changpinggou–Bipenggou Traverse: The Classic Changchuanbi Trek",
+    cardTitle: "Changpinggou–Bipenggou Traverse",
+    title: "Changpinggou to Bipenggou Trek: 3-Day Changchuanbi Guide",
+    meta: "Plan the Changpinggou–Bipenggou traverse with a 3-day itinerary, guide and registration rules, permits, altitude, best season and gear.",
+    region: "Sichuan",
+    macro: "Southwest",
+    area: "Siguniang–Bipenggou",
+    days: "3 days",
+    distance: "35–45 km",
+    difficulty: "4/5",
+    best: "Jun–Oct",
+    tagline: "Three days, two valleys and one high pass in the Siguniang mountains.",
+    badge: "Licensed guide and registration required",
+    alert: true,
+    alertText:
+      "The full Changpinggou–Bipenggou traverse requires a licensed guide and registration. Day hikes inside either valley do not.",
+  },
+  {
+    num: 15,
+    id: "haba-snow-mountain",
+    url: "/hiking-in-china/yunnan/haba-snow-mountain/",
+    h1: "Haba Snow Mountain Trek: Climbing Yunnan’s 5,396-Metre Peak",
+    cardTitle: "Haba Snow Mountain",
+    title: "Haba Snow Mountain Trek: 5,396 m Summit Guide",
+    meta: "Plan a guided Haba Snow Mountain climb: 3-day itinerary, registration, guide, altitude, weather window, gear and transport from Shangri-La.",
+    region: "Yunnan",
+    macro: "Southwest",
+    area: "Haba Village",
+    days: "3 days",
+    distance: "12–18 km",
+    difficulty: "4–5/5",
+    best: "Apr–Jun · Sep–Nov",
+    tagline: "A guided alpine climb from Haba Village to a 5,396-metre summit.",
+    badge: "Guided alpine climb · no solo attempts",
+    alert: true,
+    alertText:
+      "Haba is a guided alpine climb. Local registration and a licensed guide are required; do not plan a solo summit attempt.",
+  },
+  {
+    num: 16,
+    id: "wuyi-mountain",
+    url: "/hiking-in-china/fujian/wuyi-mountain/",
+    h1: "Wuyi Mountain Hiking Guide: Peaks, Tea and Danxia Trails",
+    cardTitle: "Wuyi Mountain",
+    title: "Wuyi Mountain Hiking Guide: Trails, Tickets & Tea Culture",
+    meta: "Plan a Wuyi Mountain hike with classic routes, tickets, bamboo raft, best season, transport and tea-country tips.",
+    region: "Fujian",
+    macro: "East",
+    area: "Wuyishan",
+    days: "1–2 days",
+    distance: "8–15 km",
+    difficulty: "2/5",
+    best: "Mar–May · Sep–Nov",
+    tagline: "Red Danxia cliffs, tea terraces and river bends in one relaxed mountain day.",
+    badge: "No guide required",
+    alert: false,
+    alertText: "",
+  },
+  {
+    num: 17,
+    id: "laojun-mountain",
+    url: "/hiking-in-china/henan/laojun-mountain/",
+    h1: "Laojun Mountain Hiking Guide: Golden Summit and Cloud Sea",
+    cardTitle: "Laojun Mountain (Henan)",
+    title: "Laojun Mountain Hiking Guide: Golden Summit & Trails",
+    meta: "Plan a Laojun Mountain hike in Henan: routes, cable cars, tickets, reservation, winter closures, best season and photography.",
+    region: "Henan",
+    macro: "Central",
+    area: "Luanchuan",
+    days: "1 day / overnight",
+    distance: "8–12 km",
+    difficulty: "3/5",
+    best: "Apr–Jun · Sep–Nov",
+    tagline: "Golden temples, winter rime and a ridge above the sea of clouds.",
+    badge: "Real-name ticket · cable cars extra",
+    alert: false,
+    alertText: "",
+  },
+  {
+    num: 18,
+    id: "maclehose-trail",
+    url: "/hiking-in-china/hong-kong/maclehose-trail/",
+    h1: "MacLehose Trail Sections 1–2: Hong Kong’s Classic Coastal Hike",
+    cardTitle: "MacLehose Trail Sections 1–2",
+    title: "MacLehose Trail Sections 1–2: Hong Kong Coastal Hike",
+    meta: "Plan MacLehose Trail Sections 1–2 with route stages, transport, camping rules, water, weather and the best season in Hong Kong.",
+    region: "Hong Kong",
+    macro: "South",
+    area: "Sai Kung",
+    days: "1–2 days",
+    distance: "About 24 km",
+    difficulty: "2–3/5",
+    best: "Oct–Mar",
+    tagline: "Reservoir roads, white-sand bays and the Long Ke coast, with English signage and easy transport.",
+    badge: "No permit · designated campsites only",
+    alert: false,
+    alertText: "",
+  },
+  {
+    num: 19,
+    id: "longji-rice-terraces",
+    url: "/hiking-in-china/guangxi/longji-rice-terraces/",
+    h1: "Longji Rice Terraces Hiking Guide: Villages, Trails and Views",
+    cardTitle: "Longji Rice Terraces",
+    title: "Longji Rice Terraces Hiking Guide: Best Views & Season",
+    meta: "Plan a Longji Rice Terraces hike: route options, tickets, transport, best season, village stays and photography tips.",
+    region: "Guangxi",
+    macro: "South",
+    area: "Longsheng",
+    days: "1–2 days",
+    distance: "8–15 km",
+    difficulty: "2/5",
+    best: "Apr–Jun · Sep–Oct",
+    tagline: "Water mirrors in spring, golden staircases in autumn and village trails between them.",
+    badge: "No guide required",
+    alert: false,
+    alertText: "",
+  },
+  {
+    num: 20,
+    id: "yangshuo",
+    url: "/hiking-in-china/guangxi/yangshuo/",
+    h1: "Yangshuo Hiking Trails: Walking the Li River Karst Country",
+    cardTitle: "Yangshuo & Li River Karst Trails",
+    title: "Yangshuo Hiking Trails: Li River & Karst Country Guide",
+    meta: "Plan the best Yangshuo hiking trails along the Li River and Yulong River, with routes, transport, cycling, seasons and safety tips.",
+    region: "Guangxi",
+    macro: "South",
+    area: "Yangshuo",
+    days: "2–3 days",
+    distance: "10–30 km",
+    difficulty: "1–2/5",
+    best: "Apr–Nov",
+    tagline: "China’s easiest karst hiking base, best explored on foot, by bike and by bamboo raft.",
+    badge: "Public trails · no permit",
+    alert: false,
+    alertText: "",
+  },
 ];
 
 const HOME_PHOTO = {
@@ -433,14 +596,72 @@ const ROUTE_PHOTOS = {
     page: "https://pixabay.com/photos/changbai-mountain-heaven-lake-4929762/",
     license: "Pixabay Content License",
   },
+  "siguniang-dafeng": {
+    key: "siguniang-dafeng-hero.jpg",
+    author: "lin2015",
+    source: "Pixabay",
+    page: "https://pixabay.com/photos/siguniang-mountain-yaomeifeng-8568913/",
+    license: "Pixabay Content License",
+  },
+  changchuanbi: {
+    key: "changchuanbi-hero.jpg",
+    author: "dragonshawn",
+    source: "Pixabay",
+    page: "https://pixabay.com/photos/the-scenery-bipenggou-snow-mountain-1718425/",
+    license: "Pixabay Content License",
+  },
+  "haba-snow-mountain": {
+    key: "haba-snow-mountain-hero.jpg",
+    author: "Zhangmoon618",
+    source: "Wikimedia Commons",
+    page: "https://commons.wikimedia.org/wiki/File:Haba_Mountain.JPG",
+    license: "Public domain",
+  },
+  "wuyi-mountain": {
+    key: "wuyi-mountain-hero.jpg",
+    author: "Masdggg",
+    source: "Wikimedia Commons",
+    page: "https://commons.wikimedia.org/wiki/File:190801_%E5%A4%A9%E6%B8%B8%E5%B3%B0%E6%99%AF%E5%8C%BA_%EF%BC%882%EF%BC%89.jpg",
+    license: "CC BY-SA 4.0",
+  },
+  "laojun-mountain": {
+    key: "laojun-mountain-hero.jpg",
+    author: "祝鱼贵",
+    source: "Wikimedia Commons",
+    page: "https://commons.wikimedia.org/wiki/File:20260819_Laojun_Mountain_Golden_Summit_Taoist_Temples_08.jpg",
+    license: "CC BY-SA 4.0",
+  },
+  "maclehose-trail": {
+    key: "maclehose-trail-hero.jpg",
+    author: "Clars Puk",
+    source: "Unsplash",
+    page: "https://unsplash.com/photos/a-beach-and-mountains-RLzwwA4EfxA",
+    license: "Unsplash License",
+  },
+  "longji-rice-terraces": {
+    key: "longji-rice-terraces-hero.jpg",
+    author: "mercierzeng",
+    source: "Pixabay",
+    page: "https://pixabay.com/photos/longji-rice-terraces-guilin-china-7175048/",
+    license: "Pixabay Content License",
+  },
+  yangshuo: {
+    key: "yangshuo-hero.jpg",
+    author: "Willian Justen de Vasconcellos",
+    source: "Unsplash",
+    page: "https://unsplash.com/photos/karst-mountains-and-river-near-a-village-at-sunrise-vG6-pbX7024",
+    license: "Unsplash License",
+  },
 };
 
 for (const route of ROUTES) {
   route.photo = ROUTE_PHOTOS[route.id];
   if (!route.photo) throw new Error(`Missing photo metadata for ${route.id}`);
+  route.verified = route.num <= 12 ? "December 29, 2026" : "December 30, 2026";
+  route.updated = route.num <= 12 ? "2026-12-29" : "2026-12-30";
 }
 
-const MACRO_ORDER = ["North", "Northeast", "East", "Central", "Southwest", "Northwest"];
+const MACRO_ORDER = ["North", "Northeast", "East", "Central", "South", "Southwest", "Northwest"];
 
 function withBase(value = "/") {
   const clean = value.startsWith("/") ? value : `/${value}`;
@@ -642,7 +863,7 @@ function footer() {
     </div>
     <div class="footer-bottom">
       <span>© 2026 luzhe（路者）. Built for better trips.</span>
-      <span>Prices and access checked December 29, 2026. Always confirm with official scenic-area notices.</span>
+      <span>Prices and access checked ${VERIFIED}. Always confirm with official scenic-area notices.</span>
     </div>
   </div>
 </footer>`;
@@ -692,46 +913,51 @@ function documentShell({ title, description, canonical, image, type = "website",
 }
 
 function readDrafts() {
-  const raw = fs.readFileSync(path.join(ROOT, "docs", "wave1-drafts.md"), "utf8").replace(/\r\n/g, "\n");
-  const parts = raw.split(/^## (\d+)\. .+$/gm);
   const draftMap = new Map();
+  for (const name of ["wave1-drafts.md", "wave2-drafts.md"]) {
+    const file = path.join(ROOT, "docs", name);
+    if (!fs.existsSync(file)) continue;
+    const raw = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+    const parts = raw.split(/^## (\d+)\. .+$/gm);
 
-  for (let index = 1; index < parts.length; index += 2) {
-    const num = Number(parts[index]);
-    let body = parts[index + 1] || "";
-    const lines = body.split("\n");
-    let start = 0;
-    while (start < lines.length && lines[start].trim() === "") start += 1;
-    if (lines[start]?.trim().startsWith("> **URL**:")) {
-      while (
-        start < lines.length &&
-        (lines[start].trim() === "" || lines[start].trimStart().startsWith(">"))
-      ) {
-        start += 1;
+    for (let index = 1; index < parts.length; index += 2) {
+      const num = Number(parts[index]);
+      let body = parts[index + 1] || "";
+      const lines = body.split("\n");
+      let start = 0;
+      while (start < lines.length && lines[start].trim() === "") start += 1;
+      if (lines[start]?.trim().startsWith("> **URL**:")) {
+        while (
+          start < lines.length &&
+          (lines[start].trim() === "" || lines[start].trimStart().startsWith(">"))
+        ) {
+          start += 1;
+        }
       }
+      body = lines.slice(start).join("\n");
+      body = body.replace(/\n---\s*$/, "").trim();
+      body = body
+        .replace(/^### /gm, "# ")
+        .replace(/^#### /gm, "## ")
+        .replace(/^##### /gm, "### ");
+      draftMap.set(num, body);
     }
-    body = lines.slice(start).join("\n");
-    body = body.replace(/\n---\s*$/, "").trim();
-    body = body
-      .replace(/^### /gm, "# ")
-      .replace(/^#### /gm, "## ")
-      .replace(/^##### /gm, "### ");
-    draftMap.set(num, body);
   }
-
   return draftMap;
 }
 
 function readExtras() {
-  const file = path.join(ROOT, "docs", "wave1-expanded-guides.md");
   const extraMap = new Map();
-  if (!fs.existsSync(file)) return extraMap;
-  const raw = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
-  const parts = raw.split(/^# (\d+)\. .+$/gm);
-  for (let index = 1; index < parts.length; index += 2) {
-    const num = Number(parts[index]);
-    const body = (parts[index + 1] || "").replace(/\n---\s*$/, "").trim();
-    if (body) extraMap.set(num, body);
+  for (const name of ["wave1-expanded-guides.md", "wave2-expanded-guides.md"]) {
+    const file = path.join(ROOT, "docs", name);
+    if (!fs.existsSync(file)) continue;
+    const raw = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+    const parts = raw.split(/^# (\d+)\. .+$/gm);
+    for (let index = 1; index < parts.length; index += 2) {
+      const num = Number(parts[index]);
+      const body = (parts[index + 1] || "").replace(/\n---\s*$/, "").trim();
+      if (body) extraMap.set(num, body);
+    }
   }
   return extraMap;
 }
@@ -863,7 +1089,7 @@ function buildHome() {
         <h1>Hike China<br>with <em>confidence.</em></h1>
         <p class="hero-dek">Practical routes, honest access rules and season-aware planning for the mountains, gorges and sacred trails that make China unforgettable.</p>
         <div class="hero-actions">
-          <a class="btn btn-gold btn-arrow" href="${withBase("/hiking-in-china/")}">Explore the 12 routes</a>
+          <a class="btn btn-gold btn-arrow" href="${withBase("/hiking-in-china/")}">Explore the ${ROUTES.length} routes</a>
           <a class="btn btn-ghost" href="${withBase("/about/#method")}">How we verify</a>
         </div>
       </div>
@@ -873,8 +1099,8 @@ function buildHome() {
         <p>Two days, 20–24 km, guesthouses every night and no guide required. The classic first multi-day trek in China.</p>
         <a href="${withBase("/hiking-in-china/yunnan/tiger-leaping-gorge/")}">Read the 2-day itinerary →</a>
         <div class="hero-stats">
-          <div><strong>12</strong><span>verified routes</span></div>
-          <div><strong>7</strong><span>macro regions</span></div>
+          <div><strong>${ROUTES.length}</strong><span>verified routes</span></div>
+          <div><strong>${MACRO_ORDER.length}</strong><span>macro regions</span></div>
           <div><strong>Dec</strong><span>2026 checked</span></div>
         </div>
       </aside>
@@ -895,11 +1121,11 @@ function buildHome() {
     <div class="container">
       <div class="section-head">
         <div>
-          <p class="eyebrow eyebrow-dark">Wave 1 · 12 field-checked routes</p>
+          <p class="eyebrow eyebrow-dark">Wave 1 + Wave 2 · ${ROUTES.length} field-checked routes</p>
           <h2>The trails that belong on a first China hiking list.</h2>
           <p>Ranked for international hikers by iconic scenery, access, planning clarity and how well each route fits a real trip.</p>
         </div>
-        <a class="section-link" href="${withBase("/hiking-in-china/")}">See all 12</a>
+        <a class="section-link" href="${withBase("/hiking-in-china/")}">See all ${ROUTES.length}</a>
       </div>
       <div class="route-grid">
         ${featured.map((route) => routeCard(route)).join("\n        ")}
@@ -960,7 +1186,7 @@ function buildHome() {
     <div class="container cta-inner">
       <div>
         <h2>Pick a trail. Know before you go.</h2>
-        <p>Every Wave 1 route includes a 2bulu reference, official booking rules and a last-verified date.</p>
+        <p>Every luzhe route includes a 2bulu reference, official booking rules and a last-verified date.</p>
       </div>
       <div class="cta-actions">
         <a class="btn btn-gold btn-arrow" href="${withBase("/hiking-in-china/")}">Browse all routes</a>
@@ -1001,7 +1227,7 @@ function buildHub() {
     name: "China Hiking Routes",
     url: absoluteUrl("/hiking-in-china/"),
     description:
-      "Twelve field-verified China hiking routes for international visitors, with official booking and seasonal checks.",
+      `${ROUTES.length} field-verified China hiking routes for international visitors, with official booking and seasonal checks.`,
     mainEntity: {
       "@type": "ItemList",
       itemListElement: ROUTES.map((route, index) => ({
@@ -1017,9 +1243,9 @@ function buildHub() {
 <main id="main">
   <section class="page-hero" style="--hero-image:url('${imageUrl(HOME_PHOTO.key)}')">
     <div class="container">
-      <p class="eyebrow">Trail library · Wave 1</p>
+      <p class="eyebrow">Trail library · Wave 1 + Wave 2</p>
       <h1>China hiking routes,<br>field-verified.</h1>
-      <p>Twelve classic routes, ranked for international hikers and checked against 2bulu tracks, official ticket pages and current access rules.</p>
+      <p>${ROUTES.length} classic routes, ranked for international hikers and checked against 2bulu tracks, official ticket pages and current access rules.</p>
     </div>
     <a class="hero-credit" href="${HOME_PHOTO.page}" target="_blank" rel="noopener">Photo: ${escapeHtml(HOME_PHOTO.author)} / ${escapeHtml(HOME_PHOTO.source)}</a>
   </section>
@@ -1039,7 +1265,7 @@ function buildHub() {
       <div class="filter-bar" id="regions" role="group" aria-label="Filter routes by region">
         ${filterButtons}
       </div>
-      <p class="filter-count" data-filter-count>Showing 12 routes</p>
+      <p class="filter-count" data-filter-count>Showing ${ROUTES.length} routes</p>
       <div class="route-grid">
         ${ROUTES.map((route) => routeCard(route)).join("\n        ")}
       </div>
@@ -1068,9 +1294,9 @@ ${footer()}`;
   write(
     "hiking-in-china/index.html",
     documentShell({
-      title: "China Hiking Routes: 12 Field-Verified Trails | luzhe",
+      title: `China Hiking Routes: ${ROUTES.length} Field-Verified Trails | luzhe`,
       description:
-        "Browse 12 field-verified China hiking routes with 2bulu tracks, official ticket and passport rules, best seasons, difficulty and safety notes.",
+        `Browse ${ROUTES.length} field-verified China hiking routes with 2bulu tracks, official ticket and passport rules, best seasons, difficulty and safety notes.`,
       canonical: absoluteUrl("/hiking-in-china/"),
       image: imageUrl(HOME_PHOTO.key),
       jsonLd: [collectionJsonLd],
@@ -1098,8 +1324,8 @@ function buildRoutePage(route, markdown) {
     "@type": "Article",
     headline: route.h1,
     description: route.meta,
-    datePublished: "2026-12-29",
-    dateModified: "2026-12-29",
+    datePublished: route.updated,
+    dateModified: route.updated,
     inLanguage: "en",
     mainEntityOfPage: absoluteUrl(route.url),
     image: imageUrl(route.photo.key),
@@ -1168,7 +1394,7 @@ function buildRoutePage(route, markdown) {
       </div>
       <aside class="status-card">
         <div class="status-line"><span class="status-dot${route.alert ? " amber" : ""}"></span>${escapeHtml(route.badge)}</div>
-        <p>Researched for international hikers. Ticket, access and closure notes were last verified on ${VERIFIED}.</p>
+        <p>Researched for international hikers. Ticket, access and closure notes were last verified on ${route.verified}.</p>
         <a href="#route-article">Read the full guide →</a>
       </aside>
     </div>
@@ -1188,7 +1414,7 @@ function buildRoutePage(route, markdown) {
         </nav>
         <div class="toc-cta">
           <strong>Plan with the snapshot</strong>
-          <span>Prices and access checked ${VERIFIED}. Confirm again before travel.</span>
+          <span>Prices and access checked ${route.verified}. Confirm again before travel.</span>
         </div>
       </aside>
       <article class="prose">
@@ -1209,9 +1435,9 @@ function buildRoutePage(route, markdown) {
       <div class="section-head">
         <div>
           <p class="eyebrow eyebrow-dark">Keep planning</p>
-          <h2>More Wave 1 routes.</h2>
+          <h2>More China routes.</h2>
         </div>
-        <a class="section-link" href="${withBase("/hiking-in-china/")}">All 12 routes</a>
+        <a class="section-link" href="${withBase("/hiking-in-china/")}">All ${ROUTES.length} routes</a>
       </div>
       <div class="route-grid">
         ${related.map((item) => routeCard(item, { showRank: true })).join("\n        ")}
@@ -1289,7 +1515,7 @@ function buildAbout() {
         <p class="eyebrow eyebrow-dark">Our method</p>
         <h2>A guide is only useful if it helps you make a decision.</h2>
         <p>Most China hiking content is either beautiful inspiration with no logistics or a ticket listing with no route context. luzhe sits between the two: a field guide for international hikers who need to understand the trail, the access rules and the risk before they commit.</p>
-        <p>Our first collection covers 12 Wave 1 routes. Each page records a 2bulu track reference, the official ticket and reservation rules, the best season, and the closures most likely to affect a trip.</p>
+        <p>Our library now covers ${ROUTES.length} routes across Wave 1 and Wave 2. Each page records a 2bulu track reference, the official ticket and reservation rules, the best season, and the closures most likely to affect a trip.</p>
       </div>
       <div>
         <div class="about-list">
@@ -1309,7 +1535,7 @@ function buildAbout() {
         <h2>Routes first. Gear next.</h2>
       </div>
       <div>
-        <p>Wave 1 focuses on the routes international hikers ask about most: Zhangjiajie, the Great Wall, Huangshan, Tiger Leaping Gorge, Tianmen Mountain, Mount Tai, Mount Hua, Yading, Mount Emei, Wugong Mountain, Yubeng and Changbai Mountain.</p>
+        <p>Wave 1 covers Zhangjiajie, the Great Wall, Huangshan, Tiger Leaping Gorge, Tianmen Mountain, Mount Tai, Mount Hua, Yading, Mount Emei, Wugong Mountain, Yubeng and Changbai Mountain. Wave 2 adds Siguniang DaFeng, Changchuanbi, Haba Snow Mountain, Wuyi Mountain, Laojun Mountain, MacLehose Trail, Longji Rice Terraces and Yangshuo.</p>
         <p>Next we will publish China-specific gear reviews: footwear for wet stone steps, packs for multi-day village treks, shells for monsoon weather and the small kit that makes independent travel easier.</p>
         <div class="hero-actions" style="margin-top:26px">
           <a class="btn btn-dark btn-arrow" href="${withBase("/hiking-in-china/")}">Browse the routes</a>
@@ -1392,7 +1618,7 @@ ${urls
   .map(
     (item) => `  <url>
     <loc>${escapeHtml(item.loc)}</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>${item.changefreq}</changefreq>
     <priority>${item.priority}</priority>
   </url>`

@@ -50,3 +50,32 @@ Gallery images live under the `gallery/` prefix on `img.luzhe.com`, are cropped 
 | `gallery/yubeng-2.jpg` | Yubeng gallery | ibigview | Pixabay | Pixabay Content License | <https://pixabay.com/photos/snow-mountain-meili-snow-mountain-2085027/> |
 | `gallery/changbai-mountain-1.jpg` | Changbai gallery | kitty_z | Pixabay | Pixabay Content License | <https://pixabay.com/photos/jilin-province-changbai-mountain-2047778/> |
 | `gallery/changbai-mountain-2.jpg` | Changbai gallery | ran liwen | Unsplash | Unsplash License | <https://unsplash.com/photos/snowy-mountains-are-seen-from-above-Ns79oR5dP34> |
+
+## Wave 2 images
+
+| R2 key | Used on | Photographer | Source | License | Source page |
+|---|---|---|---|---|---|
+| `siguniang-dafeng-hero.jpg` | Siguniang DaFeng header | lin2015 | Pixabay | Pixabay Content License | <https://pixabay.com/photos/siguniang-mountain-yaomeifeng-8568913/> |
+| `gallery/siguniang-dafeng-1.jpg` | Siguniang gallery | 匡JJ | Pixabay | Pixabay Content License | <https://pixabay.com/photos/snow-mountain-natural-mountain-9614087/> |
+| `gallery/siguniang-dafeng-2.jpg` | Siguniang gallery | zhugher | Pixabay | Pixabay Content License | <https://pixabay.com/photos/siguniang-mountains-mount-siguniang-5040806/> |
+| `changchuanbi-hero.jpg` | Changchuanbi header | dragonshawn | Pixabay | Pixabay Content License | <https://pixabay.com/photos/the-scenery-bipenggou-snow-mountain-1718425/> |
+| `gallery/changchuanbi-1.jpg` | Changchuanbi gallery | dragonshawn | Pixabay | Pixabay Content License | <https://pixabay.com/photos/the-scenery-bipenggou-snow-mountain-1718416/> |
+| `gallery/changchuanbi-2.jpg` | Changchuanbi gallery | lin2015 | Pixabay | Pixabay Content License | <https://pixabay.com/photos/hunter-peak-siguniangshan-town-8568915/> |
+| `haba-snow-mountain-hero.jpg` | Haba header | Zhangmoon618 | Wikimedia Commons | Public domain | <https://commons.wikimedia.org/wiki/File:Haba_Mountain.JPG> |
+| `gallery/haba-snow-mountain-1.jpg` | Haba gallery | Zhangmoon618 | Wikimedia Commons | Public domain | <https://commons.wikimedia.org/wiki/File:The_Snow_Slope_of_Haba_Mountain.JPG> |
+| `gallery/haba-snow-mountain-2.jpg` | Haba gallery | Dqsxz10002 | Wikimedia Commons | CC BY-SA 3.0 | <https://commons.wikimedia.org/wiki/File:%E7%A7%8B%E6%9C%AB%E7%9A%84%E5%93%88%E5%B7%B4%E9%9B%AA%E5%B1%B1.JPG> |
+| `wuyi-mountain-hero.jpg` | Wuyi header | Masdggg | Wikimedia Commons | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:190801_%E5%A4%A9%E6%B8%B8%E5%B3%B0%E6%99%AF%E5%8C%BA_%EF%BC%882%EF%BC%89.jpg> |
+| `gallery/wuyi-mountain-1.jpg` | Wuyi gallery | Lennartbj | Wikimedia Commons | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:China_Wuyishan_River_View.jpg> |
+| `gallery/wuyi-mountain-2.jpg` | Wuyi gallery | Masdggg | Wikimedia Commons | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:190801_%E5%A4%A9%E6%B8%B8%E5%B3%B0%E6%99%AF%E5%8C%BA_%EF%BC%881%EF%BC%89.jpg> |
+| `laojun-mountain-hero.jpg` | Laojun header | 祝鱼贵 | Wikimedia Commons | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:20260819_Laojun_Mountain_Golden_Summit_Taoist_Temples_08.jpg> |
+| `gallery/laojun-mountain-1.jpg` | Laojun gallery | 祝鱼贵 | Wikimedia Commons | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:20260819_Laojun_Mountain_Golden_Summit_Taoist_Temples_11.jpg> |
+| `gallery/laojun-mountain-2.jpg` | Laojun gallery | 祝鱼贵 | Wikimedia Commons | CC BY-SA 4.0 | <https://commons.wikimedia.org/wiki/File:20260819_Laojun_Mountain_Huixian_Bridge_5.jpg> |
+| `maclehose-trail-hero.jpg` | MacLehose header | Clars Puk | Unsplash | Unsplash License | <https://unsplash.com/photos/a-beach-and-mountains-RLzwwA4EfxA> |
+| `gallery/maclehose-trail-1.jpg` | MacLehose gallery | Joshua J. Cotten | Unsplash | Unsplash License | <https://unsplash.com/photos/aerial-photography-of-beach-during-daytime-7cIyLI-IVTE> |
+| `gallery/maclehose-trail-2.jpg` | MacLehose gallery | Firenze Tsz | Unsplash | Unsplash License | <https://unsplash.com/photos/a-boat-sitting-on-top-of-a-beach-next-to-the-ocean-nm1Q7oVITEw> |
+| `longji-rice-terraces-hero.jpg` | Longji header | mercierzeng | Pixabay | Pixabay Content License | <https://pixabay.com/photos/longji-rice-terraces-guilin-china-7175048/> |
+| `gallery/longji-rice-terraces-1.jpg` | Longji gallery | mercierzeng | Pixabay | Pixabay Content License | <https://pixabay.com/photos/longji-rice-terraced-terraced-fields-7175050/> |
+| `gallery/longji-rice-terraces-2.jpg` | Longji gallery | mercierzeng | Pixabay | Pixabay Content License | <https://pixabay.com/photos/longji-rice-terraces-rice-terraces-8389012/> |
+| `yangshuo-hero.jpg` | Yangshuo header | Willian Justen de Vasconcellos | Unsplash | Unsplash License | <https://unsplash.com/photos/karst-mountains-and-river-near-a-village-at-sunrise-vG6-pbX7024> |
+| `gallery/yangshuo-1.jpg` | Yangshuo gallery | DEZALB | Pixabay | Pixabay Content License | <https://pixabay.com/photos/china-yangshuo-nimbuses-clouds-3349474/> |
+| `gallery/yangshuo-2.jpg` | Yangshuo gallery | mercierzeng | Pixabay | Pixabay Content License | <https://pixabay.com/photos/sunrise-landscape-reflection-7274824/> |
