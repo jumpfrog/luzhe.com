@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "marked";
 import { GALLERIES } from "../src/gallery.mjs";
-import { ROUTE_SIX } from "../src/route-six.mjs";
+import { REGIONS, DESTINATIONS } from "../src/destinations.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -654,7 +654,138 @@ const ROUTE_PHOTOS = {
   },
 };
 
+const ROUTE_ARCH = {
+  zhangjiajie: {
+    regionSlug: "central",
+    destinationId: "zhangjiajie",
+    destinationIds: ["zhangjiajie"],
+    url: "/hiking-in-china/central/zhangjiajie/national-forest-park/",
+  },
+  "jinshanling-simatai": {
+    regionSlug: "north",
+    destinationId: "jinshanling-simatai",
+    destinationIds: ["jinshanling-simatai"],
+    url: "/hiking-in-china/north/jinshanling-simatai/great-wall-hike/",
+  },
+  huangshan: {
+    regionSlug: "east",
+    destinationId: "huangshan",
+    destinationIds: ["huangshan"],
+    url: "/hiking-in-china/east/huangshan/south-to-summit/",
+  },
+  "tiger-leaping-gorge": {
+    regionSlug: "southwest",
+    destinationId: "tiger-leaping-gorge",
+    destinationIds: ["tiger-leaping-gorge", "halfway-village"],
+    url: "/hiking-in-china/southwest/tiger-leaping-gorge/high-trail/",
+  },
+  "tianmen-mountain": {
+    regionSlug: "central",
+    destinationId: "zhangjiajie",
+    destinationIds: ["zhangjiajie"],
+    url: "/hiking-in-china/central/zhangjiajie/tianmen-mountain/",
+  },
+  "mount-tai": {
+    regionSlug: "east",
+    destinationId: "mount-tai",
+    destinationIds: ["mount-tai"],
+    url: "/hiking-in-china/east/mount-tai/sunrise-hike/",
+  },
+  "mount-hua": {
+    regionSlug: "northwest",
+    destinationId: "mount-hua",
+    destinationIds: ["mount-hua"],
+    url: "/hiking-in-china/northwest/mount-hua/summit-loop/",
+  },
+  yading: {
+    regionSlug: "southwest",
+    destinationId: "yading",
+    destinationIds: ["yading"],
+    url: "/hiking-in-china/southwest/yading/milk-lake/",
+  },
+  "mount-emei": {
+    regionSlug: "southwest",
+    destinationId: "mount-emei",
+    destinationIds: ["mount-emei"],
+    url: "/hiking-in-china/southwest/mount-emei/golden-summit/",
+  },
+  "wugong-mountain": {
+    regionSlug: "central",
+    destinationId: "wugong-mountain",
+    destinationIds: ["wugong-mountain", "longshan-village"],
+    url: "/hiking-in-china/central/wugong-mountain/ridge-traverse/",
+  },
+  yubeng: {
+    regionSlug: "southwest",
+    destinationId: "yubeng-village",
+    destinationIds: ["yubeng-village", "deqin-feilai-temple"],
+    url: "/hiking-in-china/southwest/yubeng-village/inner-kora/",
+  },
+  "changbai-mountain": {
+    regionSlug: "northeast",
+    destinationId: "changbai-mountain",
+    destinationIds: ["changbai-mountain"],
+    url: "/hiking-in-china/northeast/changbai-mountain/north-west-slopes/",
+  },
+  "siguniang-dafeng": {
+    regionSlug: "southwest",
+    destinationId: "siguniang",
+    destinationIds: ["siguniang"],
+    url: "/hiking-in-china/southwest/siguniang/dafeng-climb/",
+  },
+  changchuanbi: {
+    regionSlug: "southwest",
+    destinationId: "changpinggou",
+    destinationIds: ["changpinggou", "bipenggou"],
+    url: "/hiking-in-china/southwest/changpinggou/changchuanbi-traverse/",
+  },
+  "haba-snow-mountain": {
+    regionSlug: "southwest",
+    destinationId: "haba-snow-mountain",
+    destinationIds: ["haba-snow-mountain"],
+    url: "/hiking-in-china/southwest/haba-snow-mountain/summit-climb/",
+  },
+  "wuyi-mountain": {
+    regionSlug: "east",
+    destinationId: "wuyi-mountain",
+    destinationIds: ["wuyi-mountain"],
+    url: "/hiking-in-china/east/wuyi-mountain/tianyou-peak/",
+  },
+  "laojun-mountain": {
+    regionSlug: "central",
+    destinationId: "laojun-mountain",
+    destinationIds: ["laojun-mountain"],
+    url: "/hiking-in-china/central/laojun-mountain/golden-summit/",
+  },
+  "maclehose-trail": {
+    regionSlug: "south",
+    destinationId: "sai-kung",
+    destinationIds: ["sai-kung", "sai-wan-ham-tin"],
+    url: "/hiking-in-china/south/sai-kung/maclehose-1-2/",
+  },
+  "longji-rice-terraces": {
+    regionSlug: "south",
+    destinationId: "longji-rice-terraces",
+    destinationIds: ["longji-rice-terraces"],
+    url: "/hiking-in-china/south/longji-rice-terraces/pingan-jinkeng/",
+  },
+  yangshuo: {
+    regionSlug: "south",
+    destinationId: "xingping",
+    destinationIds: ["xingping", "yulong-river"],
+    url: "/hiking-in-china/south/xingping/yangshuo-li-river/",
+  },
+};
+
+const REGION_BY_SLUG = new Map(REGIONS.map((region) => [region.slug, region]));
+const DESTINATION_BY_ID = new Map(DESTINATIONS.map((destination) => [destination.id, destination]));
+
 for (const route of ROUTES) {
+  route.oldUrl = route.url;
+  const architecture = ROUTE_ARCH[route.id];
+  if (!architecture) throw new Error(`Missing route architecture for ${route.id}`);
+  Object.assign(route, architecture);
+  route.regionName = REGION_BY_SLUG.get(route.regionSlug)?.name || route.macro;
   route.photo = ROUTE_PHOTOS[route.id];
   if (!route.photo) throw new Error(`Missing photo metadata for ${route.id}`);
   route.verified = route.num <= 12 ? "December 29, 2026" : "December 30, 2026";
@@ -1042,7 +1173,7 @@ function routeCard(route, { showRank = true, lazy = true } = {}) {
     ${showRank ? `<span class="route-rank">#${route.num}</span>` : ""}
   </a>
   <div class="route-card-body">
-    <span class="route-card-region">${escapeHtml(route.region)} · ${escapeHtml(route.area)}</span>
+    <span class="route-card-region">${escapeHtml(route.regionName)} · ${escapeHtml(route.area)}</span>
     <h3><a href="${withBase(route.url)}">${escapeHtml(route.cardTitle)}</a></h3>
     <p>${escapeHtml(route.tagline)}</p>
     <div class="route-card-facts">
@@ -1052,6 +1183,84 @@ function routeCard(route, { showRank = true, lazy = true } = {}) {
     </div>
   </div>
 </article>`;
+}
+
+function regionPath(region) {
+  return `/hiking-in-china/${region.slug}/`;
+}
+
+function destinationPath(destination) {
+  return `/hiking-in-china/${destination.regionSlug}/${destination.id}/`;
+}
+
+function routesForDestination(destination) {
+  return ROUTES.filter((route) => route.destinationIds.includes(destination.id));
+}
+
+function destinationsForRegion(region) {
+  return DESTINATIONS.filter((destination) => destination.regionSlug === region.slug);
+}
+
+function regionCard(region) {
+  const destinations = destinationsForRegion(region);
+  const routeCount = ROUTES.filter((route) => route.regionSlug === region.slug).length;
+  return `<article class="region-card">
+  <a class="region-card-media" href="${withBase(regionPath(region))}" aria-label="${escapeHtml(region.name)}">
+    <img src="${imageUrl(region.heroKey)}" alt="${escapeHtml(region.name)} landscape" width="1600" height="900" loading="lazy">
+  </a>
+  <div class="region-card-body">
+    <span class="route-card-region">Region</span>
+    <h3><a href="${withBase(regionPath(region))}">${escapeHtml(region.name)}</a></h3>
+    <p>${escapeHtml(region.blurb)}</p>
+    <div class="route-card-facts">
+      <span>${destinations.length} destinations</span>
+      <span>${routeCount} routes</span>
+    </div>
+  </div>
+</article>`;
+}
+
+function destinationCard(destination) {
+  const region = REGION_BY_SLUG.get(destination.regionSlug);
+  const routes = routesForDestination(destination);
+  const shortIntro =
+    destination.intro.length > 132 ? `${destination.intro.slice(0, 129).trim()}…` : destination.intro;
+  return `<article class="dest-card" data-route-region="${destination.regionSlug}">
+  <a class="dest-card-media" href="${withBase(destinationPath(destination))}" aria-label="${escapeHtml(destination.name)}">
+    <img src="${imageUrl(destination.heroKey)}" alt="${escapeHtml(destination.name)} in ${escapeHtml(region.name)}, China" width="1600" height="900" loading="lazy">
+  </a>
+  <div class="dest-card-body">
+    <span class="route-card-region">${escapeHtml(region.name)}</span>
+    <h3><a href="${withBase(destinationPath(destination))}">${escapeHtml(destination.name)}</a></h3>
+    <p>${escapeHtml(shortIntro)}</p>
+    <div class="route-card-facts">
+      <span>${routes.length} ${routes.length === 1 ? "route" : "routes"}</span>
+      <span>${destination.comments.length} traveller notes</span>
+    </div>
+  </div>
+</article>`;
+}
+
+function commentsHtml(destination) {
+  return destination.comments
+    .map(
+      (comment) => `<figure class="comment-card">
+  <blockquote>${escapeHtml(comment.text)}</blockquote>
+  <figcaption><strong>${escapeHtml(comment.author)}</strong><span>${escapeHtml(comment.source)} · <a href="${comment.url}" target="_blank" rel="noopener">original report</a></span></figcaption>
+</figure>`
+    )
+    .join("\n      ");
+}
+
+function photoCreditFor(key) {
+  if (HOME_PHOTO.key === key) return HOME_PHOTO;
+  const routeCredit = Object.values(ROUTE_PHOTOS).find((photo) => photo.key === key);
+  if (routeCredit) return routeCredit;
+  for (const photos of Object.values(GALLERIES)) {
+    const match = photos.find((photo) => photo.key === key);
+    if (match) return match;
+  }
+  return null;
 }
 
 function homeJsonLd() {
@@ -1097,11 +1306,11 @@ function buildHome() {
         <p class="hero-panel-label">Start here</p>
         <h2>Tiger Leaping Gorge</h2>
         <p>Two days, 20–24 km, guesthouses every night and no guide required. The classic first multi-day trek in China.</p>
-        <a href="${withBase("/hiking-in-china/yunnan/tiger-leaping-gorge/")}">Read the 2-day itinerary →</a>
+        <a href="${withBase("/hiking-in-china/southwest/tiger-leaping-gorge/high-trail/")}">Read the 2-day itinerary →</a>
         <div class="hero-stats">
           <div><strong>${ROUTES.length}</strong><span>verified routes</span></div>
+          <div><strong>${DESTINATIONS.length}</strong><span>destinations</span></div>
           <div><strong>${MACRO_ORDER.length}</strong><span>macro regions</span></div>
-          <div><strong>Dec</strong><span>2026 checked</span></div>
         </div>
       </aside>
     </div>
@@ -1146,19 +1355,19 @@ function buildHome() {
           <span class="chip">First time in China</span>
           <h3 style="font-family:var(--font-head);font-size:24px;margin:18px 0 8px;letter-spacing:-.03em">Icons with easy logistics</h3>
           <p style="margin:0 0 18px;color:var(--muted);font-size:16px">Zhangjiajie, the Great Wall, Huangshan and Mount Tai. Big scenery with straightforward transport and ticketing.</p>
-          <a class="section-link" href="${withBase("/hiking-in-china/#route-list")}" data-quick-filter="East">Browse icons</a>
+          <a class="section-link" href="${withBase("/hiking-in-china/east/")}">Browse East China</a>
         </article>
         <article class="about-list-item">
           <span class="chip">Classic multi-day treks</span>
           <h3 style="font-family:var(--font-head);font-size:24px;margin:18px 0 8px;letter-spacing:-.03em">Guesthouses and mountain villages</h3>
           <p style="margin:0 0 18px;color:var(--muted);font-size:16px">Tiger Leaping Gorge and Yubeng. Real trekking days, village beds and clear route logic for independent hikers.</p>
-          <a class="section-link" href="${withBase("/hiking-in-china/yunnan/tiger-leaping-gorge/")}">Start with Tiger Leaping Gorge</a>
+          <a class="section-link" href="${withBase("/hiking-in-china/southwest/tiger-leaping-gorge/high-trail/")}">Start with Tiger Leaping Gorge</a>
         </article>
         <article class="about-list-item">
           <span class="chip">Culture + mountains</span>
           <h3 style="font-family:var(--font-head);font-size:24px;margin:18px 0 8px;letter-spacing:-.03em">Sacred peaks and temple trails</h3>
           <p style="margin:0 0 18px;color:var(--muted);font-size:16px">Mount Hua, Mount Emei and Yading. Combine big landscapes with pilgrimage culture, temples and local food.</p>
-          <a class="section-link" href="${withBase("/hiking-in-china/shaanxi/mount-hua/")}">Explore sacred mountains</a>
+          <a class="section-link" href="${withBase("/hiking-in-china/northwest/mount-hua/")}">Explore sacred mountains</a>
         </article>
       </div>
     </div>
@@ -1213,61 +1422,87 @@ ${footer()}`;
 }
 
 function buildHub() {
-  const regions = ["all", ...MACRO_ORDER];
-  const filterButtons = regions
-    .map((region, index) => {
-      const label = region === "all" ? "All routes" : region;
-      return `<button class="filter-btn${index === 0 ? " is-active" : ""}" type="button" data-filter="${region}" aria-pressed="${index === 0}">${label}</button>`;
-    })
-    .join("\n        ");
-
   const collectionJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "China Hiking Routes",
+    name: "China Hiking",
     url: absoluteUrl("/hiking-in-china/"),
     description:
-      `${ROUTES.length} field-verified China hiking routes for international visitors, with official booking and seasonal checks.`,
+      `${ROUTES.length} field-verified routes across ${REGIONS.length} regions and ${DESTINATIONS.length} destinations in China.`,
     mainEntity: {
       "@type": "ItemList",
-      itemListElement: ROUTES.map((route, index) => ({
+      itemListElement: REGIONS.map((region, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        name: route.cardTitle,
-        url: absoluteUrl(route.url),
+        name: region.name,
+        url: absoluteUrl(regionPath(region)),
       })),
     },
   };
+
+  const routeIndex = REGIONS.map((region) => {
+    const routes = ROUTES.filter((route) => route.regionSlug === region.slug);
+    return `<div class="route-index-col">
+      <h3><a href="${withBase(regionPath(region))}">${escapeHtml(region.name)}</a></h3>
+      <ul class="route-index-list">
+        ${routes.map((route) => `<li><a href="${withBase(route.url)}">${escapeHtml(route.cardTitle)}</a><span>${escapeHtml(route.days)}</span></li>`).join("\n        ")}
+      </ul>
+    </div>`;
+  }).join("\n      ");
 
   const body = `${nav("trails")}
 <main id="main">
   <section class="page-hero" style="--hero-image:url('${imageUrl(HOME_PHOTO.key)}')">
     <div class="container">
-      <p class="eyebrow">Trail library · Wave 1 + Wave 2</p>
+      <p class="eyebrow">Hiking in China · Channel</p>
       <h1>China hiking routes,<br>field-verified.</h1>
-      <p>${ROUTES.length} classic routes, ranked for international hikers and checked against 2bulu tracks, official ticket pages and current access rules.</p>
+      <p>Start with a region, choose a destination, then pick the route that fits your days and experience. ${ROUTES.length} field-checked routes across ${DESTINATIONS.length} destinations.</p>
     </div>
     <a class="hero-credit" href="${HOME_PHOTO.page}" target="_blank" rel="noopener">Photo: ${escapeHtml(HOME_PHOTO.author)} / ${escapeHtml(HOME_PHOTO.source)}</a>
   </section>
   ${breadcrumbHtml([
     { label: "Home", href: "/" },
-    { label: "China hiking routes" },
+    { label: "Hiking in China" },
   ])}
+  <section class="section" id="regions">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow eyebrow-dark">Step 1 · Choose a region</p>
+          <h2>Seven regions, seven different versions of China.</h2>
+          <p>Each region page collects its destinations, routes, seasons and practical planning notes in one place.</p>
+        </div>
+      </div>
+      <div class="region-grid">
+        ${REGIONS.map((region) => regionCard(region)).join("\n        ")}
+      </div>
+    </div>
+  </section>
+  <section class="section section-sand" id="destinations">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow eyebrow-dark">Step 2 · Choose a destination</p>
+          <h2>Destinations worth building a trip around.</h2>
+          <p>Food, beds, transport, walks, tickets and evening plans are woven into each destination guide, alongside notes from earlier travellers.</p>
+        </div>
+      </div>
+      <div class="dest-grid">
+        ${DESTINATIONS.map((destination) => destinationCard(destination)).join("\n        ")}
+      </div>
+    </div>
+  </section>
   <section class="section" id="route-list">
     <div class="container">
       <div class="section-head">
         <div>
-          <p class="eyebrow eyebrow-dark">Browse the collection</p>
-          <h2>From one-day icons to five-day mountain villages.</h2>
-          <p>Use the region filters or jump straight into a route. Every page includes a route snapshot, official booking rules, seasonality and safety notes.</p>
+          <p class="eyebrow eyebrow-dark">Step 3 · Choose a route</p>
+          <h2>Every route, organised by region.</h2>
+          <p>Long routes can cross more than one destination; open a destination to see how the pieces fit together.</p>
         </div>
       </div>
-      <div class="filter-bar" id="regions" role="group" aria-label="Filter routes by region">
-        ${filterButtons}
-      </div>
-      <p class="filter-count" data-filter-count>Showing ${ROUTES.length} routes</p>
-      <div class="route-grid">
-        ${ROUTES.map((route) => routeCard(route)).join("\n        ")}
+      <div class="route-index-grid">
+        ${routeIndex}
       </div>
     </div>
   </section>
@@ -1294,9 +1529,9 @@ ${footer()}`;
   write(
     "hiking-in-china/index.html",
     documentShell({
-      title: `China Hiking Routes: ${ROUTES.length} Field-Verified Trails | luzhe`,
+      title: `Hiking in China: ${ROUTES.length} Routes Across ${REGIONS.length} Regions | luzhe`,
       description:
-        `Browse ${ROUTES.length} field-verified China hiking routes with 2bulu tracks, official ticket and passport rules, best seasons, difficulty and safety notes.`,
+        `Explore China hiking by region and destination: ${ROUTES.length} field-verified routes with food, stay, transport, ticket and local advice.`,
       canonical: absoluteUrl("/hiking-in-china/"),
       image: imageUrl(HOME_PHOTO.key),
       jsonLd: [collectionJsonLd],
@@ -1306,8 +1541,256 @@ ${footer()}`;
   );
 }
 
+function buildRegionPage(region) {
+  const destinations = destinationsForRegion(region);
+  const routes = ROUTES.filter((route) => route.regionSlug === region.slug);
+  const credit = photoCreditFor(region.heroKey);
+  const otherRegions = REGIONS.filter((item) => item.slug !== region.slug);
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: `${region.name} Hiking`,
+      url: absoluteUrl(regionPath(region)),
+      description: region.blurb,
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: destinations.map((destination, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: destination.name,
+          url: absoluteUrl(destinationPath(destination)),
+        })),
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+        { "@type": "ListItem", position: 2, name: "Hiking in China", item: absoluteUrl("/hiking-in-china/") },
+        { "@type": "ListItem", position: 3, name: region.name, item: absoluteUrl(regionPath(region)) },
+      ],
+    },
+  ];
+
+  const body = `${nav("trails")}
+<main id="main">
+  <section class="page-hero" style="--hero-image:url('${imageUrl(region.heroKey)}')">
+    <div class="container">
+      <p class="eyebrow">Region · ${destinations.length} destinations · ${routes.length} routes</p>
+      <h1>${escapeHtml(region.name)}</h1>
+      <p>${escapeHtml(region.blurb)}</p>
+    </div>
+    ${credit ? `<a class="hero-credit" href="${credit.page}" target="_blank" rel="noopener">Photo: ${escapeHtml(credit.author)} / ${escapeHtml(credit.source)}</a>` : ""}
+  </section>
+  ${breadcrumbHtml([
+    { label: "Home", href: "/" },
+    { label: "Hiking in China", href: "/hiking-in-china/" },
+    { label: region.name },
+  ])}
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow eyebrow-dark">Destinations in ${escapeHtml(region.name)}</p>
+          <h2>Pick the place first. The route follows.</h2>
+          <p>Each destination page brings food, beds, transport, sightseeing, tickets and evening plans together in one narrative, with notes from earlier travellers.</p>
+        </div>
+      </div>
+      <div class="dest-grid">
+        ${destinations.map((destination) => destinationCard(destination)).join("\n        ")}
+      </div>
+    </div>
+  </section>
+  <section class="section section-sand">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow eyebrow-dark">Routes in ${escapeHtml(region.name)}</p>
+          <h2>Every route in this region.</h2>
+        </div>
+      </div>
+      <div class="route-grid">
+        ${routes.map((route) => routeCard(route)).join("\n        ")}
+      </div>
+    </div>
+  </section>
+  <section class="section section-ink">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Continue exploring</p>
+          <h2>Other regions.</h2>
+        </div>
+      </div>
+      <div class="region-link-row">
+        ${otherRegions.map((item) => `<a href="${withBase(regionPath(item))}">${escapeHtml(item.name)} <span>→</span></a>`).join("\n        ")}
+      </div>
+    </div>
+  </section>
+</main>
+${footer()}`;
+
+  write(
+    `${regionPath(region).replace(/^\//, "")}index.html`,
+    documentShell({
+      title: `${region.name} Hiking: Destinations & Routes | luzhe`,
+      description: `${region.blurb} Explore ${destinations.length} destinations and ${routes.length} field-verified routes.`,
+      canonical: absoluteUrl(regionPath(region)),
+      image: imageUrl(region.heroKey),
+      jsonLd,
+      body,
+      bodyClass: "region-page",
+    })
+  );
+}
+
+function buildDestinationPage(destination) {
+  const region = REGION_BY_SLUG.get(destination.regionSlug);
+  const routes = routesForDestination(destination);
+  const nearby = destinationsForRegion(region).filter((item) => item.id !== destination.id).slice(0, 5);
+  const credit = photoCreditFor(destination.heroKey);
+  const story = destination.sections
+    .map(
+      (section) => `<section class="destination-chapter">
+        <h2>${escapeHtml(section.heading)}</h2>
+        <p>${escapeHtml(section.text)}</p>
+      </section>`
+    )
+    .join("\n      ");
+  const galleryPhotos = (destination.galleryKeys || [])
+    .map((key) => {
+      for (const photos of Object.values(GALLERIES)) {
+        const match = photos.find((photo) => photo.key === key);
+        if (match) return match;
+      }
+      return null;
+    })
+    .filter(Boolean)
+    .map(
+      (photo) => `<figure class="gallery-card">
+        <img src="${imageUrl(photo.key)}" alt="${escapeHtml(photo.caption)}" width="1200" height="800" loading="lazy">
+        <figcaption>${escapeHtml(photo.caption)}<span>Photo: <a href="${photo.page}" target="_blank" rel="noopener">${escapeHtml(photo.author)}</a> · ${escapeHtml(photo.source)}</span></figcaption>
+      </figure>`
+    )
+    .join("\n      ");
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "TouristDestination",
+      name: destination.name,
+      description: destination.intro,
+      url: absoluteUrl(destinationPath(destination)),
+      image: imageUrl(destination.heroKey),
+      containedInPlace: { "@type": "AdministrativeArea", name: region.name },
+      touristType: ["Hiking", "Culture", "Nature"],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+        { "@type": "ListItem", position: 2, name: "Hiking in China", item: absoluteUrl("/hiking-in-china/") },
+        { "@type": "ListItem", position: 3, name: region.name, item: absoluteUrl(regionPath(region)) },
+        { "@type": "ListItem", position: 4, name: destination.name, item: absoluteUrl(destinationPath(destination)) },
+      ],
+    },
+  ];
+
+  const body = `${nav("trails")}
+<main id="main">
+  <section class="page-hero" style="--hero-image:url('${imageUrl(destination.heroKey)}')">
+    <div class="container">
+      <p class="eyebrow">Destination · ${escapeHtml(region.name)}</p>
+      <h1>${escapeHtml(destination.name)}</h1>
+      <p>${escapeHtml(destination.intro)}</p>
+      <div class="route-hero-meta">
+        <span class="chip chip-dark">${routes.length} ${routes.length === 1 ? "route" : "routes"}</span>
+        <span class="chip chip-dark">${destination.comments.length} traveller notes</span>
+        <span class="chip chip-dark">Verified Dec 2026</span>
+      </div>
+    </div>
+    ${credit ? `<a class="hero-credit" href="${credit.page}" target="_blank" rel="noopener">Photo: ${escapeHtml(credit.author)} / ${escapeHtml(credit.source)}</a>` : ""}
+  </section>
+  ${breadcrumbHtml([
+    { label: "Home", href: "/" },
+    { label: "Hiking in China", href: "/hiking-in-china/" },
+    { label: region.name, href: regionPath(region) },
+    { label: destination.name },
+  ])}
+  <section class="destination-main">
+    <div class="container destination-layout">
+      <article class="destination-story">
+        ${story}
+      </article>
+      <aside class="destination-aside">
+        <p class="toc-title">Routes through ${escapeHtml(destination.name)}</p>
+        <div class="destination-route-links">
+          ${routes.map((route) => `<a href="${withBase(route.url)}"><strong>${escapeHtml(route.cardTitle)}</strong><span>${escapeHtml(route.days)} · Difficulty ${escapeHtml(route.difficulty)}</span></a>`).join("\n          ")}
+        </div>
+        <div class="toc-cta">
+          <strong>${destination.comments.length} traveller notes</strong>
+          <span>Short community summaries with links to the original reports.</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+  ${galleryPhotos ? `<section class="destination-gallery-section"><div class="container"><div class="route-gallery-grid">${galleryPhotos}</div></div></section>` : ""}
+  <section class="destination-routes-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow eyebrow-dark">Walk it</p>
+          <h2>Routes through ${escapeHtml(destination.name)}.</h2>
+        </div>
+      </div>
+      <div class="route-grid">
+        ${routes.map((route) => routeCard(route)).join("\n        ")}
+      </div>
+    </div>
+  </section>
+  <section class="comments-section" id="traveller-notes">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow eyebrow-dark">Traveller notes</p>
+          <h2>What earlier travellers noticed.</h2>
+          <p>Short notes synthesised from public trip reports on 2bulu, 8264, Mafengwo and Lvye. Each note links to the original report for context.</p>
+        </div>
+      </div>
+      <div class="comment-grid">
+        ${commentsHtml(destination)}
+      </div>
+    </div>
+  </section>
+  ${
+    nearby.length
+      ? `<section class="destination-nearby"><div class="container"><div class="section-head"><div><p class="eyebrow eyebrow-dark">Keep moving</p><h2>Nearby destinations in ${escapeHtml(region.name)}.</h2></div><a class="section-link" href="${withBase(regionPath(region))}">All in ${escapeHtml(region.name)}</a></div><div class="region-link-row">${nearby.map((item) => `<a href="${withBase(destinationPath(item))}">${escapeHtml(item.name)} <span>→</span></a>`).join("")}</div></div></section>`
+      : ""
+  }
+</main>
+${footer()}`;
+
+  write(
+    `${destinationPath(destination).replace(/^\//, "")}index.html`,
+    documentShell({
+      title: `${destination.name} Travel Guide: Eat, Stay, Hike & Traveller Notes | luzhe`,
+      description: destination.intro,
+      canonical: absoluteUrl(destinationPath(destination)),
+      image: imageUrl(destination.heroKey),
+      jsonLd,
+      body,
+      bodyClass: "destination-page",
+    })
+  );
+}
+
 function buildRoutePage(route, markdown) {
   const { html, toc } = renderRouteMarkdown(markdown);
+  const region = REGION_BY_SLUG.get(route.regionSlug);
+  const primaryDestination = DESTINATION_BY_ID.get(route.destinationId);
+  const routeDestinations = route.destinationIds.map((id) => DESTINATION_BY_ID.get(id)).filter(Boolean);
   const heroTitle = escapeHtml(route.h1).replace(
     /\b(2|5)-Day\b/g,
     '<span class="nowrap">$&</span>'
@@ -1339,8 +1822,10 @@ function buildRoutePage(route, markdown) {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
-      { "@type": "ListItem", position: 2, name: "China hiking routes", item: absoluteUrl("/hiking-in-china/") },
-      { "@type": "ListItem", position: 3, name: route.cardTitle, item: absoluteUrl(route.url) },
+      { "@type": "ListItem", position: 2, name: "Hiking in China", item: absoluteUrl("/hiking-in-china/") },
+      { "@type": "ListItem", position: 3, name: region.name, item: absoluteUrl(regionPath(region)) },
+      { "@type": "ListItem", position: 4, name: primaryDestination.name, item: absoluteUrl(destinationPath(primaryDestination)) },
+      { "@type": "ListItem", position: 5, name: route.cardTitle, item: absoluteUrl(route.url) },
     ],
   };
 
@@ -1376,13 +1861,36 @@ function buildRoutePage(route, markdown) {
     </div>
   </section>`
       : "";
+  const destinationStrip = `<section class="route-destinations">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow eyebrow-dark">Destinations on this route</p>
+          <h2>Where this route takes you.</h2>
+          <p>Longer routes pass through several places. Open each destination for food, beds, transport, walks, tickets and traveller notes.</p>
+        </div>
+      </div>
+      <div class="route-destination-list">
+        ${routeDestinations
+          .map((destination) => {
+            const linkedRoutes = routesForDestination(destination);
+            return `<a class="route-destination-link" href="${withBase(destinationPath(destination))}">
+          <span>${escapeHtml(REGION_BY_SLUG.get(destination.regionSlug).name)}</span>
+          <strong>${escapeHtml(destination.name)}</strong>
+          <em>${linkedRoutes.length} ${linkedRoutes.length === 1 ? "route" : "routes"} through here →</em>
+        </a>`;
+          })
+          .join("\n        ")}
+      </div>
+    </div>
+  </section>`;
 
   const body = `${nav("trails")}
 <main id="main">
   <section class="route-hero" style="--hero-image:url('${imageUrl(route.photo.key)}')">
     <div class="hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow">Route ${String(route.num).padStart(2, "0")} · ${escapeHtml(route.region)}</p>
+        <p class="eyebrow">Route ${String(route.num).padStart(2, "0")} · ${escapeHtml(region.name)} · ${escapeHtml(primaryDestination.name)}</p>
         <h1>${heroTitle}</h1>
         <p class="route-hero-dek">${escapeHtml(route.tagline)}</p>
         <div class="route-hero-meta">
@@ -1402,7 +1910,9 @@ function buildRoutePage(route, markdown) {
   </section>
   ${breadcrumbHtml([
     { label: "Home", href: "/" },
-    { label: "China hiking routes", href: "/hiking-in-china/" },
+    { label: "Hiking in China", href: "/hiking-in-china/" },
+    { label: region.name, href: regionPath(region) },
+    { label: primaryDestination.name, href: destinationPath(primaryDestination) },
     { label: route.cardTitle },
   ])}
   <section class="route-main" id="route-article">
@@ -1429,6 +1939,7 @@ function buildRoutePage(route, markdown) {
       </article>
     </div>
   </section>
+  ${destinationStrip}
   ${gallerySection}
   <section class="related-section">
     <div class="container">
@@ -1605,9 +2116,19 @@ function buildSitemap() {
     { loc: absoluteUrl("/"), priority: "1.0", changefreq: "weekly" },
     { loc: absoluteUrl("/hiking-in-china/"), priority: "0.9", changefreq: "weekly" },
     { loc: absoluteUrl("/about/"), priority: "0.5", changefreq: "monthly" },
+    ...REGIONS.map((region) => ({
+      loc: absoluteUrl(regionPath(region)),
+      priority: "0.8",
+      changefreq: "monthly",
+    })),
+    ...DESTINATIONS.map((destination) => ({
+      loc: absoluteUrl(destinationPath(destination)),
+      priority: "0.75",
+      changefreq: "monthly",
+    })),
     ...ROUTES.map((route) => ({
       loc: absoluteUrl(route.url),
-      priority: "0.8",
+      priority: "0.7",
       changefreq: "monthly",
     })),
   ];
@@ -1631,6 +2152,33 @@ ${urls
     "robots.txt",
     `User-agent: *\nAllow: /\n\nSitemap: ${absoluteUrl("/sitemap.xml")}\n`
   );
+}
+
+function buildRedirects() {
+  let count = 0;
+  for (const route of ROUTES) {
+    if (!route.oldUrl || route.oldUrl === route.url) continue;
+    const target = withBase(route.url);
+    const canonical = absoluteUrl(route.url);
+    const html = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting to ${escapeHtml(route.cardTitle)} | luzhe</title>
+  <meta name="robots" content="noindex,follow">
+  <link rel="canonical" href="${escapeHtml(canonical)}">
+  <meta http-equiv="refresh" content="0; url=${escapeHtml(target)}">
+  <script>location.replace(${JSON.stringify(target)});</script>
+</head>
+<body>
+  <p>This guide has moved to <a href="${escapeHtml(target)}">${escapeHtml(route.cardTitle)}</a>.</p>
+</body>
+</html>
+`;
+    write(`${route.oldUrl.replace(/^\//, "")}index.html`, html);
+    count += 1;
+  }
+  return count;
 }
 
 function buildAssets() {
@@ -1667,6 +2215,8 @@ function main() {
   buildHub();
   buildAbout();
   build404();
+  for (const region of REGIONS) buildRegionPage(region);
+  for (const destination of DESTINATIONS) buildDestinationPage(destination);
 
   for (const route of ROUTES) {
     let markdown = drafts.get(route.num);
@@ -1679,18 +2229,13 @@ function main() {
         ? markdown.replace("\n## FAQ\n", `\n${extra}\n\n## FAQ\n`)
         : `${markdown}\n\n${extra}`;
     }
-    const sixHtml = sixAspectHtml(route);
-    if (sixHtml) {
-      markdown = markdown.includes("\n## FAQ\n")
-        ? markdown.replace("\n## FAQ\n", `\n${sixHtml}\n\n## FAQ\n`)
-        : `${markdown}\n\n${sixHtml}`;
-    }
     buildRoutePage(route, markdown);
   }
 
+  const redirectCount = buildRedirects();
   buildSitemap();
   console.log(
-    `Built ${ROUTES.length} route pages + home, hub, about, 404, sitemap and robots for ${SITE_URL} (base path: ${BASE_PATH || "/"})`
+    `Built ${ROUTES.length} routes, ${DESTINATIONS.length} destinations and ${REGIONS.length} regions (+${redirectCount} legacy redirects) for ${SITE_URL}`
   );
 }
 

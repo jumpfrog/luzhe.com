@@ -48,6 +48,9 @@ for (const file of htmlFiles) {
     }
   }
 
+  const isRedirect = /http-equiv="refresh"/i.test(html);
+  if (isRedirect) continue;
+
   if (rel !== "404.html") {
     const h1 = (html.match(/<h1[ >]/g) || []).length;
     if (h1 !== 1) errors.push(`${rel}: expected 1 H1, found ${h1}`);
@@ -56,7 +59,7 @@ for (const file of htmlFiles) {
     if (!html.includes("application/ld+json")) errors.push(`${rel}: missing JSON-LD`);
   }
 
-  if (rel.startsWith("hiking-in-china") && rel !== path.join("hiking-in-china", "index.html")) {
+  if (/<body class="[^"]*\broute-page\b/.test(html)) {
     const faq = (html.match(/class="faq-card"/g) || []).length;
     if (faq < 3) errors.push(`${rel}: expected at least 3 FAQ items, found ${faq}`);
   }
